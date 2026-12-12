@@ -47,8 +47,45 @@ namespace SimplifiedChineseLanguagePack
         {
             internal readonly TranslationSet<Registration> Entries = new();
             internal readonly HashSet<CardSignature> Cards = new();
+            internal readonly CardNames Names = new();
             internal string GeneratedName;
             internal LinkedListNode<TransientBatch> Node;
+        }
+
+        // A mod can format a raw name, the English getter, or the localized
+        // getter into the *source*. They are not interchangeable.
+        internal sealed class CardNames
+        {
+            internal readonly CardTextTemplates Raw = new();
+            internal readonly CardTextTemplates English = new();
+            internal readonly CardTextTemplates Localized = new();
+
+            internal void Clear()
+            {
+                Raw.Clear();
+                English.Clear();
+                Localized.Clear();
+            }
+        }
+
+        private static readonly List<CardTextTemplates> StaticText = new();
+
+        // Install the phrases once per new pool. An unchanged sync reuses its
+        // existing phrases, and a live card only contributes its name data.
+        internal static CardNames PostText => currentBatch != null && currentBatch != Languages[activeLanguage].PrototypeBatch
+            ? currentBatch.Names : null;
+
+        internal static CardTextTemplates CreateStaticText()
+        {
+            var text = new CardTextTemplates();
+            StaticText.Add(text);
+            return text;
+        }
+
+        private static void ClearStaticText()
+        {
+            foreach (var text in StaticText) text.Clear();
+            StaticText.Clear();
         }
 
         // Only recent live modifications need extra format-before-translate
@@ -58,6 +95,16 @@ namespace SimplifiedChineseLanguagePack
         private static readonly LinkedList<TransientBatch> TransientBatches = new();
         private static readonly Dictionary<CardSignature, TransientBatch> TransientCards = new();
         private static readonly Dictionary<string, TransientBatch> GeneratedNames = new(StringComparer.Ordinal);
+        private static readonly Stack<TransientBatch> ReusableTransientBatches = new(TransientBatchLimit + 1);
+        private static readonly List<TransientBatch> ExpiredTransientBatches = new(TransientEvictionCount);
+        private static readonly TranslationSet<Registration> DiscardedEntries = new();
+        // Keep both snapshots' storage. Mono can conservatively retain even a
+        // cleared, retired hash table; allocating a new large table on every
+        // card-list refresh would keep growing the heap despite bounded rows.
+        // The inactive snapshot stays empty until the next successful refresh.
+        private static readonly TransientBatch[] PrototypeBatches = { new(), new() };
+        private static readonly HashSet<CardSignature> PendingCardSignatures = new();
+        private static readonly HashSet<CardSignature> CurrentPrototypeSignatures = new();
         private static TransientBatch currentBatch;
         private static Language activeLanguage;
         internal static event Action<Language> LanguageChanging;
@@ -161,7 +208,8 @@ namespace SimplifiedChineseLanguagePack
                 RetainBatchEntries(parentBatch, cached);
                 return cached.Entries.Count > 0;
             }
-            var batch = new TransientBatch { GeneratedName = name };
+            var batch = RentTransientBatch();
+            batch.GeneratedName = name;
             currentBatch = batch;
             registeringGeneratedName = true;
             try
@@ -208,6 +256,7 @@ namespace SimplifiedChineseLanguagePack
                 if (!registration.StaticDone)
                 {
                     registration.Clear?.Invoke();
+                    ClearStaticText();
                     registration.Register();
                     registration.StaticDone = true;
                 }
@@ -250,13 +299,13 @@ namespace SimplifiedChineseLanguagePack
         {
             if (activeLanguage == language) return;
             RemoveRegistrations(Registrations);
+            ClearStaticText();
             if (Languages.TryGetValue(activeLanguage, out var previous))
             {
                 previous.Clear?.Invoke();
                 previous.RegisteredCards.Clear();
                 previous.RegisteredCards = new();
-                previous.PrototypeBatch?.Entries.Clear();
-                previous.PrototypeBatch?.Cards.Clear();
+                if (previous.PrototypeBatch != null) RecycleBatch(previous.PrototypeBatch);
                 previous.PrototypeBatch = null;
                 previous.StaticDone = previous.Register == null;
                 previous.PostDone = previous.PostRegister == null;
@@ -265,9 +314,7 @@ namespace SimplifiedChineseLanguagePack
             }
             foreach (TransientBatch batch in TransientBatches)
             {
-                batch.Entries.Clear();
-                batch.Cards.Clear();
-                batch.Node = null;
+                RecycleBatch(batch);
             }
             TransientBatches.Clear();
             TransientCards.Clear();
@@ -318,7 +365,7 @@ namespace SimplifiedChineseLanguagePack
                     Touch(cached);
                     return;
                 }
-                var batch = new TransientBatch();
+                var batch = RentTransientBatch();
                 currentBatch = batch;
                 try
                 {
@@ -361,10 +408,12 @@ namespace SimplifiedChineseLanguagePack
                     // Their rows belong to the current snapshot, not the entire
                     // session. Unchanged syncs still skip per-card registration.
                     replacingPrototypes = previousPrototypes == null || PrototypesChanged(registration);
-                    if (replacingPrototypes) registration.RegisteredCards = new();
-                    currentBatch = replacingPrototypes ? new TransientBatch() : previousPrototypes;
+                    currentBatch = replacingPrototypes
+                        ? PrototypeBatches[ReferenceEquals(previousPrototypes, PrototypeBatches[0]) ? 1 : 0]
+                        : previousPrototypes;
+                    if (replacingPrototypes) registration.RegisteredCards = currentBatch.Cards;
                 }
-                registration.PendingCards = new();
+                registration.PendingCards = PendingCardSignatures;
                 registration.PostRegister(source);
                 // Commit only after the whole callback succeeds. Failed cards
                 // can retry when the card list or selected language changes.
@@ -389,6 +438,7 @@ namespace SimplifiedChineseLanguagePack
                     currentBatch = previousBatch;
                 }
                 indexedLookupScope--;
+                PendingCardSignatures.Clear();
                 registration.PendingCards = null;
                 registration.Running = wasRunning;
             }
@@ -402,15 +452,22 @@ namespace SimplifiedChineseLanguagePack
 
         private static bool PrototypesChanged(LanguageRegistration registration)
         {
-            var current = new HashSet<CardSignature>();
-            foreach (CardInfo card in CardManager.AllCardsCopy)
+            var current = CurrentPrototypeSignatures;
+            try
             {
-                if (card == null) continue;
-                CardSignature signature = GetCardSignature(card);
-                if (!registration.RegisteredCards.Contains(signature)) return true;
-                current.Add(signature);
+                foreach (CardInfo card in CardManager.AllCardsCopy)
+                {
+                    if (card == null) continue;
+                    CardSignature signature = GetCardSignature(card);
+                    if (!registration.RegisteredCards.Contains(signature)) return true;
+                    current.Add(signature);
+                }
+                return !registration.RegisteredCards.SetEquals(current);
             }
-            return !registration.RegisteredCards.SetEquals(current);
+            finally
+            {
+                current.Clear();
+            }
         }
 
         internal static bool IncludeCardForPostRegistration(Language language, string name, string displayedName,
@@ -424,13 +481,39 @@ namespace SimplifiedChineseLanguagePack
                 string.Join(",", abilities ?? Array.Empty<Ability>()), description);
             // CardLoader and CardManager copy CardInfo objects frequently.
             // Translation keys depend on their data, not their object identity.
-            return !registration.RegisteredCards.Contains(signature) && registration.PendingCards.Add(signature);
+            if (registration.RegisteredCards.Contains(signature) || !registration.PendingCards.Add(signature)) return false;
+            if (englishName != null)
+            {
+                currentBatch.Names.Raw.AddName(displayedName, localizedName);
+                currentBatch.Names.Raw.AddDescription(displayedName, localizedName, description, TranslateToLanguage(description, language));
+                currentBatch.Names.English.AddName(englishName, localizedName);
+                currentBatch.Names.Localized.AddName(localizedName, localizedName);
+            }
+            return true;
         }
 
         private static void Touch(TransientBatch batch)
         {
             TransientBatches.Remove(batch.Node);
             TransientBatches.AddLast(batch.Node);
+        }
+
+        private static TransientBatch RentTransientBatch()
+        {
+            return ReusableTransientBatches.Count > 0 ? ReusableTransientBatches.Pop() : new TransientBatch();
+        }
+
+        private static void RecycleBatch(TransientBatch batch)
+        {
+            batch.Entries.Clear();
+            batch.Cards.Clear();
+            batch.Names.Clear();
+            batch.GeneratedName = null;
+            batch.Node = null;
+            // Empty storage can be reused across both card churn and language
+            // switches. It must retain no rows, card signatures, or old names.
+            if (!ReferenceEquals(batch, PrototypeBatches[0]) && !ReferenceEquals(batch, PrototypeBatches[1]) &&
+                ReusableTransientBatches.Count < TransientBatchLimit + 1) ReusableTransientBatches.Push(batch);
         }
 
         private static void CommitBatch(TransientBatch batch)
@@ -441,34 +524,45 @@ namespace SimplifiedChineseLanguagePack
             if (TransientBatches.Count <= TransientBatchLimit) return;
             // Amortize removal from the game's List across several cards. No
             // full-table scan for every new name or every translation row.
-            var expired = new List<TransientBatch>();
-            for (int i = 0; i < TransientEvictionCount; i++)
+            var expired = ExpiredTransientBatches;
+            try
             {
-                expired.Add(TransientBatches.First.Value);
-                TransientBatches.RemoveFirst();
+                for (int i = 0; i < TransientEvictionCount; i++)
+                {
+                    expired.Add(TransientBatches.First.Value);
+                    TransientBatches.RemoveFirst();
+                }
+                DiscardBatches(expired);
             }
-            DiscardBatches(expired);
+            finally
+            {
+                expired.Clear();
+            }
         }
 
         private static void DiscardBatches(IEnumerable<TransientBatch> batches)
         {
-            var expired = new TranslationSet<Registration>();
-            foreach (var batch in batches)
+            var expired = DiscardedEntries;
+            try
             {
-                foreach (var signature in batch.Cards)
-                    if (TransientCards.TryGetValue(signature, out var owner) && owner == batch) TransientCards.Remove(signature);
-                if (batch.GeneratedName != null) GeneratedNames.Remove(batch.GeneratedName);
-                foreach (var entry in batch.Entries)
+                foreach (var batch in batches)
                 {
-                    entry.References--;
-                    if (!entry.Persistent && entry.References == 0) expired.Add(entry);
+                    foreach (var signature in batch.Cards)
+                        if (TransientCards.TryGetValue(signature, out var owner) && owner == batch) TransientCards.Remove(signature);
+                    if (batch.GeneratedName != null) GeneratedNames.Remove(batch.GeneratedName);
+                    foreach (var entry in batch.Entries)
+                    {
+                        entry.References--;
+                        if (!entry.Persistent && entry.References == 0) expired.Add(entry);
+                    }
+                    RecycleBatch(batch);
                 }
-                batch.Entries.Clear();
-                batch.Cards.Clear();
-                batch.Node = null;
+                RemoveRegistrations(expired);
             }
-            RemoveRegistrations(expired);
-            expired.Clear();
+            finally
+            {
+                expired.Clear();
+            }
         }
 
         private static void RemoveRegistrations(IEnumerable<Registration> entries)
@@ -763,6 +857,11 @@ namespace SimplifiedChineseLanguagePack
             Registration registration = FindRegistration(formatted, lookupId);
             if (registration == null || registration.Language != language)
             {
+                if (TryTranslateCardText(language, formatted, out string cardText))
+                {
+                    __result = cardText;
+                    return false;
+                }
                 if (TryTranslateCardAbilityText(language, englishText, formatted, out string abilityText))
                 {
                     __result = abilityText;
@@ -830,6 +929,45 @@ namespace SimplifiedChineseLanguagePack
                 value = femaleValue;
             }
             result = NormalizeLineBreaks(value);
+            return true;
+        }
+
+        private static (string Name, string Description) FindLiveName(string key, string description, Func<CardNames, CardTextTemplates> select)
+        {
+            for (var node = TransientBatches.Last; node != null; node = node.Previous)
+            {
+                var entry = select(node.Value.Names).Find(key, description);
+                if (entry.Name != null) return entry;
+            }
+            return default;
+        }
+
+        private static bool TryTranslateCardText(Language language, string formatted, out string result)
+        {
+            result = null;
+            if (language != activeLanguage || string.IsNullOrEmpty(formatted)) return false;
+            if (Languages.TryGetValue(language, out var registration) && registration.PrototypeBatch != null)
+            {
+                var names = registration.PrototypeBatch.Names;
+                result = names.Localized.Translate(formatted, (key, desc) => FindLiveName(key, desc, n => n.Localized))
+                    ?? names.Raw.Translate(formatted, (key, desc) => FindLiveName(key, desc, n => n.Raw))
+                    ?? names.English.Translate(formatted, (key, desc) => FindLiveName(key, desc, n => n.English));
+            }
+            if (result == null)
+            {
+                foreach (var text in StaticText)
+                {
+                    result = text.Translate(formatted);
+                    if (result != null) break;
+                }
+            }
+            if (result == null) return false;
+            EnsureCurrentIndex();
+            // Keep exact rows, including explicit clears and gender variants
+            // supplied by other mods, authoritative over generated phrases.
+            if (TranslationsByEnglish.TryGetValue(formatted, out var row) &&
+                row.values != null && row.values.ContainsKey(language)) return false;
+            result = NormalizeLineBreaks(result);
             return true;
         }
 

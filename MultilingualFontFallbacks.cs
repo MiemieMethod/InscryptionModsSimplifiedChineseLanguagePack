@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Globalization;
-using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using HarmonyLib;
 using TMPro;
@@ -22,7 +21,7 @@ namespace SimplifiedChineseLanguagePack
         private static readonly Dictionary<TMP_FontAsset, TMP_FontAsset> PixelSymbolFallbacks = new();
         private static readonly HashSet<Font> FailedFonts = new();
         private static readonly Dictionary<Language, Font> RegionalFonts = new();
-        private static readonly ConditionalWeakTable<UIText, LegacyFontSelection> LegacyFonts = new();
+        private static readonly UnityObjectCache<UIText, LegacyFontSelection> LegacyFonts = new();
         private static Font westernPixelFont;
         private static readonly Regex LegacyRichTextTags = new(@"</?(?:b|i)>|</?(?:size|color|material)(?:=[^>]+)?>", RegexOptions.IgnoreCase);
 
@@ -55,6 +54,7 @@ namespace SimplifiedChineseLanguagePack
 
         internal static void ReleaseUnusedSources()
         {
+            LegacyFonts.RemoveDestroyed();
             var expired = new List<int>();
             foreach (var pair in SourceFonts)
                 if (!pair.Value.Localized.TryGetTarget(out TMP_FontAsset font) || font == null) expired.Add(pair.Key);

@@ -163,94 +163,96 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
             }
 
             // Mod callers use different card-name getters at different stages.
-            Dictionary<GemType, string> stageGemTypesEn = new Dictionary<GemType, string>
+            var text = source == null ? MultilingualTranslationRuntime.PostText : null;
+            if (text != null)
             {
-                { GemType.Orange, "橘色" },
-                { GemType.Blue, "藍色" },
-                { GemType.Green, "綠色" },
-            };
-            Dictionary<GemType, string> stageGemTypes = new Dictionary<GemType, string>
-            {
-                { GemType.Orange, "橘色" },
-                { GemType.Blue, "藍色" },
-                { GemType.Green, "綠色" },
-            };
+                Dictionary<GemType, string> stageGemTypesEn = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "橘色" },
+                    { GemType.Blue, "藍色" },
+                    { GemType.Green, "綠色" },
+                };
+                Dictionary<GemType, string> stageGemTypes = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "橘色" },
+                    { GemType.Blue, "藍色" },
+                    { GemType.Green, "綠色" },
+                };
+                text.Localized.Add("TORN FROM ITS ETERNAL RESPITE WITH A RELUCTANT GROAN, THE [c:R]{name}[c:] SHAMBLES BACK TO ITS RIGHTFUL PLACE AMONG YOUR HORDE.", "[c:R]{name}[c:]被從永恆的安息中拉出，發出不情願的呻吟，蹣跚回到你的亡靈大軍中應在的位置。");
+                text.Localized.Add("THE BITTER CHILL MIGHT HURT, BUT IT WON'T SLOW DOWN {name}!", "刺骨的寒意或許會傷人，但拖不慢{name}！");
+                text.Localized.Add("YOU EVER SO CAREFULLY PULL THE [c:bR]{name}[c:] AWAY FROM THE ELECTRICITY AND LEAVE.", "你極為小心地把[c:bR]{name}[c:]從電流中拉出，然後離開。");
+                text.English.Add("Oh dear, you've made [c:R]{name}[c:] quite angry.", "哎呀，你把[c:R]{name}[c:]惹得很生氣。");
+                text.Raw.Add("[c:B]{name}[c:] MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", "[c:B]{name}[c:]凍得結結實實，恐怕很難潛水！");
+                text.Raw.Add("[c:B]{name}[c:] CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", "[c:B]{name}[c:]動不了，就沒法附身！");
+                text.Raw.Add("[c:B]{name}[c:] WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", "[c:B]{name}[c:]凍得結實，恐怕很難用鉤子！");
+                text.Raw.Add("[c:B]{name}[c:] FINALLY! TO GET RID OF THAT FOUL SMELL!", "[c:B]{name}[c:]終於！可以擺脫那股惡臭了！");
+                text.Raw.Add("YARRRR, I WILL ENJOY THE KABOOM OF [c:bR]{name}[c:]", "呀哈哈，我會好好欣賞[c:bR]{name}[c:]的爆炸！");
+                text.English.Add("Oh... it will be rather difficult to haunt [c:lGr]{name}[c:] with their abilities at max capacity.", "喔……要在[c:lGr]{name}[c:]能力全開的時候附身，恐怕很難。");
+                text.Localized.Add("OH DEAR! LOOKS LIKE YOU HAVE HOOKED SOMETHING OUT OF {name}!", "天啊！看來你從{name}裡釣出了什麼！");
+                text.Localized.Add("The Bonelord has been generous.\n[c:bR]{name}[c:] bone cost has decreased!", "骨王十分慷慨。\n[c:bR]{name}[c:]的骨頭費用降低了！");
+                text.Localized.Add("The Bonelord has been generous.\n[c:bR]{name}[c:] base health has increased!", "骨王十分慷慨。\n[c:bR]{name}[c:]的基礎生命力提高了！");
+                text.Localized.Add("Oh dear, it looks like [c:bR]{name}[c:] bone cost has decreased!", "哎呀，看來[c:bR]{name}[c:]的骨頭費用降低了！");
+                text.Localized.Add("The Bonelord has been generous.\n[c:bR]{name}[c:] bone cost has decreased greatly!", "骨王十分慷慨。\n[c:bR]{name}[c:]的骨頭費用大幅降低了！");
+                text.Localized.Add("The Bonelord has been very generous.\n[c:bR]{name}[c:] base health has increased greatly!", "骨王非常慷慨。\n[c:bR]{name}[c:]的基礎生命力大幅提高了！");
+                text.Localized.Add("The Bonelord has been very generous.\n[c:bR]{name}[c:] base attack has increased!", "骨王非常慷慨。\n[c:bR]{name}[c:]的基礎攻擊力提高了！");
+                text.Raw.Add("The pact takes its effect on your {name}..", "契約正對你的{name}生效……");
+                text.Localized.Add("Your{name} sits on the enchanted grounds...\nYou could either leave it there, to enchant it..", "你的{name}位於魔力附著的地面上……\n你可以讓牠留在那裡接受附魔……");
+                text.Localized.Add("Your {name} has been burdened with Glass Cannon!", "你的{name}受到了玻璃大砲的詛咒！");
+                text.Localized.Add("Your {name} has been burdened with Tank!", "你的{name}受到了坦克的詛咒！");
+                text.Localized.Add("Your {name} has been blessed!", "你的{name}得到了祝福！");
+                text.Localized.Add("Your {name} has been burdened!", "你的{name}受到了詛咒！");
+                text.Localized.Add("Your {name} is now free.. But more unstable..", "你的{name}現在免除費用……但更不穩定了……");
+                text.Localized.Add("Your {name} wields no mana.", "你的{name}沒有魔力。");
+                text.Localized.Add("The {name} has no mana.", "{name}沒有魔力。");
+                text.Raw.Add("You glance at a {name}. {description}", "你瞥了一眼{name}。{description}");
+                text.Raw.Add("A {name} appears from within the portrait. {description}", "一隻{name}從肖像中出現。{description}");
+                text.Raw.Add("You gaze at a {name}. {description}", "你凝視著{name}。{description}");
+                text.Raw.Add("You glance at an {name}. {description}", "你瞥了一眼{name}。{description}");
+                text.Raw.Add("An {name} appears from within the portrait. {description}", "一隻{name}從肖像中出現。{description}");
+                text.Raw.Add("You gaze at an {name}. {description}", "你凝視著{name}。{description}");
+                foreach (var gemType in stageGemTypes.Keys)
+                {
+                    text.Localized.Add("You'll need two " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems to play your {name}.", "打出你的{name}需要兩顆" + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color>寶石。");
+                }
+                foreach (var gemType in stageGemTypes.Keys)
+                {
+                    text.Localized.Add("You don't have enough " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems on the board to play that {name}.", "檯面上的" + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color>寶石不足，無法打出這張{name}。");
+                }
+            }
 
             foreach (var value in cards)
             {
                 if (!value.HasDisplayedNameEnglish) continue;
-                string localizedDescription = Localize(value.Description);
-                Translate(GUID, null, "TORN FROM ITS ETERNAL RESPITE WITH A RELUCTANT GROAN, THE " + ("[c:R]" + value.DisplayedNameLocalized + "[c:]") + " SHAMBLES BACK TO ITS RIGHTFUL PLACE AMONG YOUR HORDE.", ("[c:R]" + value.DisplayedNameLocalized + "[c:]") + "被從永恆的安息中拉出，發出不情願的呻吟，蹣跚回到你的亡靈大軍中應在的位置。", Language.ChineseTraditional);
-                Translate(GUID, null, "THE BITTER CHILL MIGHT HURT, BUT IT WON'T SLOW DOWN " + value.DisplayedNameLocalized + "!", "刺骨的寒意或許會傷人，但拖不慢" + value.DisplayedNameLocalized + "！", Language.ChineseTraditional);
-                Translate(GUID, null, "YOU EVER SO CAREFULLY PULL THE " + ("[c:bR]" + value.DisplayedNameLocalized + "[c:]") + " AWAY FROM THE ELECTRICITY AND LEAVE.", "你極為小心地把" + ("[c:bR]" + value.DisplayedNameLocalized + "[c:]") + "從電流中拉出，然後離開。", Language.ChineseTraditional);
-                Translate(GUID, null, "Oh dear, you've made " + ("[c:R]" + value.DisplayedNameEnglish + "[c:]") + " quite angry.", "哎呀，你把" + ("[c:R]" + value.DisplayedNameLocalized + "[c:]") + "惹得很生氣。", Language.ChineseTraditional);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + "凍得結結實實，恐怕很難潛水！", Language.ChineseTraditional);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + "動不了，就沒法附身！", Language.ChineseTraditional);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + "凍得結實，恐怕很難用鉤子！", Language.ChineseTraditional);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " FINALLY! TO GET RID OF THAT FOUL SMELL!", ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + "終於！可以擺脫那股惡臭了！", Language.ChineseTraditional);
-                Translate(GUID, null, "YARRRR, I WILL ENJOY THE KABOOM OF " + ("[c:bR]" + value.DisplayedName + "[c:]"), "呀哈哈，我會好好欣賞" + ("[c:bR]" + value.DisplayedNameLocalized + "[c:]") + "的爆炸！", Language.ChineseTraditional);
-                Translate(GUID, null, "Oh... it will be rather difficult to haunt " + ("[c:lGr]" + value.DisplayedNameEnglish + "[c:]") + " with their abilities at max capacity.", "喔……要在" + ("[c:lGr]" + value.DisplayedNameLocalized + "[c:]") + "能力全開的時候附身，恐怕很難。", Language.ChineseTraditional);
-                Translate(GUID, null, "OH DEAR! LOOKS LIKE YOU HAVE HOOKED SOMETHING OUT OF " + value.DisplayedNameLocalized + "!", "天啊！看來你從" + value.DisplayedNameLocalized + "裡釣出了什麼！", Language.ChineseTraditional);
-                Translate(GUID, null, "The Bonelord has been generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] bone cost has decreased!", "骨王十分慷慨。\n[c:bR]" + value.DisplayedNameLocalized + "[c:]的骨頭費用降低了！", Language.ChineseTraditional);
-                Translate(GUID, null, "The Bonelord has been generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] base health has increased!", "骨王十分慷慨。\n[c:bR]" + value.DisplayedNameLocalized + "[c:]的基礎生命力提高了！", Language.ChineseTraditional);
-                Translate(GUID, null, "Oh dear, it looks like [c:bR]" + value.DisplayedNameLocalized + "[c:] bone cost has decreased!", "哎呀，看來[c:bR]" + value.DisplayedNameLocalized + "[c:]的骨頭費用降低了！", Language.ChineseTraditional);
-                Translate(GUID, null, "The Bonelord has been generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] bone cost has decreased greatly!", "骨王十分慷慨。\n[c:bR]" + value.DisplayedNameLocalized + "[c:]的骨頭費用大幅降低了！", Language.ChineseTraditional);
-                Translate(GUID, null, "The Bonelord has been very generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] base health has increased greatly!", "骨王非常慷慨。\n[c:bR]" + value.DisplayedNameLocalized + "[c:]的基礎生命力大幅提高了！", Language.ChineseTraditional);
-                Translate(GUID, null, "The Bonelord has been very generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] base attack has increased!", "骨王非常慷慨。\n[c:bR]" + value.DisplayedNameLocalized + "[c:]的基礎攻擊力提高了！", Language.ChineseTraditional);
-                Translate(GUID, null, "The pact takes its effect on your " + value.DisplayedName + "..", "契約正對你的" + value.DisplayedNameLocalized + "生效……", Language.ChineseTraditional);
-                Translate(GUID, null, "Your" + value.DisplayedNameLocalized + " sits on the enchanted grounds...\nYou could either leave it there, to enchant it..", "你的" + value.DisplayedNameLocalized + "位於魔力附著的地面上……\n你可以讓牠留在那裡接受附魔……", Language.ChineseTraditional);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been burdened with Glass Cannon!", "你的" + value.DisplayedNameLocalized + "受到了玻璃大砲的詛咒！", Language.ChineseTraditional);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been burdened with Tank!", "你的" + value.DisplayedNameLocalized + "受到了坦克的詛咒！", Language.ChineseTraditional);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been blessed!", "你的" + value.DisplayedNameLocalized + "得到了祝福！", Language.ChineseTraditional);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been burdened!", "你的" + value.DisplayedNameLocalized + "受到了詛咒！", Language.ChineseTraditional);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " is now free.. But more unstable..", "你的" + value.DisplayedNameLocalized + "現在免除費用……但更不穩定了……", Language.ChineseTraditional);
                 Translate(GUID, null, "Your" + value.DisplayedNameLocalized + " has been blessed with {0}!", "你的" + value.DisplayedNameLocalized + "得到了{0}的祝福！", Language.ChineseTraditional);
                 Translate(GUID, null, "Your" + value.DisplayedNameLocalized + " has been burdened with {0}!", "你的" + value.DisplayedNameLocalized + "受到了{0}的詛咒！", Language.ChineseTraditional);
                 Translate(GUID, null, "Your " + value.DisplayedName + " is now free of its {0}...", "你的" + value.DisplayedNameLocalized + "擺脫了{0}……", Language.ChineseTraditional);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " wields no mana.", "你的" + value.DisplayedNameLocalized + "沒有魔力。", Language.ChineseTraditional);
-                Translate(GUID, null, "The " + value.DisplayedNameLocalized + " has no mana.", value.DisplayedNameLocalized + "沒有魔力。", Language.ChineseTraditional);
-                Translate(GUID, null, "You glance at a " + value.DisplayedName + ". " + value.Description, "你瞥了一眼" + value.DisplayedNameLocalized + "。" + localizedDescription, Language.ChineseTraditional);
-                Translate(GUID, null, "A " + value.DisplayedName + " appears from within the portrait. " + value.Description, "一隻" + value.DisplayedNameLocalized + "從肖像中出現。" + localizedDescription, Language.ChineseTraditional);
-                Translate(GUID, null, "You gaze at a " + value.DisplayedName + ". " + value.Description, "你凝視著" + value.DisplayedNameLocalized + "。" + localizedDescription, Language.ChineseTraditional);
-                Translate(GUID, null, "You glance at an " + value.DisplayedName + ". " + value.Description, "你瞥了一眼" + value.DisplayedNameLocalized + "。" + localizedDescription, Language.ChineseTraditional);
-                Translate(GUID, null, "An " + value.DisplayedName + " appears from within the portrait. " + value.Description, "一隻" + value.DisplayedNameLocalized + "從肖像中出現。" + localizedDescription, Language.ChineseTraditional);
-                Translate(GUID, null, "You gaze at an " + value.DisplayedName + ". " + value.Description, "你凝視著" + value.DisplayedNameLocalized + "。" + localizedDescription, Language.ChineseTraditional);
-                foreach (var gemType in stageGemTypes.Keys)
-                {
-                    Translate(GUID, null, "You'll need two " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems to play your " + value.DisplayedNameLocalized + ".", "打出你的" + value.DisplayedNameLocalized + "需要兩顆" + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color>寶石。", Language.ChineseTraditional);
-                }
-                foreach (var gemType in stageGemTypes.Keys)
-                {
-                    Translate(GUID, null, "You don't have enough " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems on the board to play that " + value.DisplayedNameLocalized + ".", "檯面上的" + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color>寶石不足，無法打出這張" + value.DisplayedNameLocalized + "。", Language.ChineseTraditional);
-                }
             }
 
             // NevernamedsSigilarium
             if (source == null) Debug.Log("Post Register Translations for NevernamedsSigilarium");
-            Dictionary<GemType, string> gemTypesEn = new Dictionary<GemType, string>
+            if (text != null)
             {
-                { GemType.Orange, "橘色" },
-                { GemType.Blue, "藍色" },
-                { GemType.Green, "綠色" },
-            };
-            Dictionary<GemType, string> gemTypes = new Dictionary<GemType, string>
-            {
-                { GemType.Orange, "橘" },
-                { GemType.Blue, "藍" },
-                { GemType.Green, "綠" },
-            };
-            foreach (var value in cards)
-            {
-                if (!value.HasDisplayedNameEnglish) continue;
+                Dictionary<GemType, string> gemTypesEn = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "橘色" },
+                    { GemType.Blue, "藍色" },
+                    { GemType.Green, "綠色" },
+                };
+                Dictionary<GemType, string> gemTypes = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "橘" },
+                    { GemType.Blue, "藍" },
+                    { GemType.Green, "綠" },
+                };
                 foreach (var gemType in gemTypes.Keys)
                 {
-                    Translate(GUID, null, "You need two " + HintsHandler.GetColorCodeForGem(gemType) + gemTypesEn[gemType] + " </color> gems to play that " + value.DisplayedNameLocalized, "需要兩顆" + HintsHandler.GetColorCodeForGem(gemType) + gemTypes[gemType] + "</color>寶石才能打出" + value.DisplayedNameLocalized + "。", Language.ChineseTraditional);
+                    text.Localized.Add("You need two " + HintsHandler.GetColorCodeForGem(gemType) + gemTypesEn[gemType] + " </color> gems to play that {name}", "需要兩顆" + HintsHandler.GetColorCodeForGem(gemType) + gemTypes[gemType] + "</color>寶石才能打出{name}。");
                 }
-                Translate(GUID, null, "Your [c:bR]" + value.DisplayedName + "[c:] seems empowered by your sacrifice.", "你的[c:bR]" + value.DisplayedNameLocalized + "[c:]似乎因獻祭而變強了。", Language.ChineseTraditional);
-                Translate(GUID, null, "Your " + value.DisplayedName + " was empowered!", "你的" + value.DisplayedNameLocalized + "變強了！", Language.ChineseTraditional);
-                Translate(GUID, null, "Your [c:bR]" + value.DisplayedName + "[c:] seems bolstered by your sacrifice.", "你的[c:bR]" + value.DisplayedNameLocalized + "[c:]似乎因獻祭而得到強化。", Language.ChineseTraditional);
-                Translate(GUID, null, "Your " + value.DisplayedName + " was bolstered!", "你的" + value.DisplayedNameLocalized + "得到強化了！", Language.ChineseTraditional);
-                Translate(GUID, null, "You don't have enough gems to play that " + value.DisplayedNameLocalized + "!", "你的寶石不足，無法打出" + value.DisplayedNameLocalized + "！", Language.ChineseTraditional);
+                text.Raw.Add("Your [c:bR]{name}[c:] seems empowered by your sacrifice.", "你的[c:bR]{name}[c:]似乎因獻祭而變強了。");
+                text.Raw.Add("Your {name} was empowered!", "你的{name}變強了！");
+                text.Raw.Add("Your [c:bR]{name}[c:] seems bolstered by your sacrifice.", "你的[c:bR]{name}[c:]似乎因獻祭而得到強化。");
+                text.Raw.Add("Your {name} was bolstered!", "你的{name}得到強化了！");
+                text.Localized.Add("You don't have enough gems to play that {name}!", "你的寶石不足，無法打出{name}！");
             }
 
             // P03InKCM
@@ -363,18 +365,17 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
 
             // LifeCostAPI
             if (source == null) Debug.Log("Post Register Translations for LifeCostAPI");
-            foreach (var value in cards)
+            if (text != null)
             {
-                if (!value.HasDisplayedNameEnglish) continue;
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your [c:bG]Scales[c:] are too tipped to play [c:bG]" + value.DisplayedNameLocalized + "[c:].", "你的[c:bG]天平[c:]傾斜得太厲害，無法打出[c:bG]" + value.DisplayedNameLocalized + "[c:]。", Language.ChineseTraditional);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:bG]" + value.DisplayedNameLocalized + "[c:] requires you to pay in life, in which you can not fullfill without killing yourself.", "[c:bG]" + value.DisplayedNameLocalized + "[c:]需要支付生命，你付出代價就會殺死自己。", Language.ChineseTraditional);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You would kill yourself if you played [c:bG]" + value.DisplayedNameLocalized + "[c:]. Your [c:bG]Scales[c:] are too tipped", "打出[c:bG]" + value.DisplayedNameLocalized + "[c:]會殺死你。你的[c:bG]天平[c:]已經太傾斜了。", Language.ChineseTraditional);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your [c:bG]Scales[c:] are too tipped and you lack the [c:gray]Foils[c:] to play " + value.DisplayedNameLocalized + ".", "你的[c:bG]天平[c:]傾斜過大，也缺少[c:gray]碎箔[c:]，無法打出" + value.DisplayedNameLocalized + "。", Language.ChineseTraditional);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You lack the foils to play that [c:gray]" + value.DisplayedNameLocalized + "[c:].", "你沒有足夠的碎箔打出[c:gray]" + value.DisplayedNameLocalized + "[c:]。", Language.ChineseTraditional);
+                text.Localized.Add("Your [c:bG]Scales[c:] are too tipped to play [c:bG]{name}[c:].", "你的[c:bG]天平[c:]傾斜得太厲害，無法打出[c:bG]{name}[c:]。");
+                text.Localized.Add("[c:bG]{name}[c:] requires you to pay in life, in which you can not fullfill without killing yourself.", "[c:bG]{name}[c:]需要支付生命，你付出代價就會殺死自己。");
+                text.Localized.Add("You would kill yourself if you played [c:bG]{name}[c:]. Your [c:bG]Scales[c:] are too tipped", "打出[c:bG]{name}[c:]會殺死你。你的[c:bG]天平[c:]已經太傾斜了。");
+                text.Localized.Add("Your [c:bG]Scales[c:] are too tipped and you lack the [c:gray]Foils[c:] to play {name}.", "你的[c:bG]天平[c:]傾斜過大，也缺少[c:gray]碎箔[c:]，無法打出{name}。");
+                text.Localized.Add("You lack the foils to play that [c:gray]{name}[c:].", "你沒有足夠的碎箔打出[c:gray]{name}[c:]。");
                 for (int count = 0; count <= 20; count++)
                 {
-                    Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:gray]" + value.DisplayedNameLocalized + "[c:] requires you pay it's cost in [c:gray]foils[c:], that which you have [c:gray]" + count.ToString() + "[c:].", "[c:gray]" + value.DisplayedNameLocalized + "[c:]的費用需以[c:gray]碎箔[c:]支付，你目前有[c:gray]" + count.ToString() + "[c:]張。", Language.ChineseTraditional);
-                    Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "That [c:gray]" + value.DisplayedNameLocalized + "[c:] has the cost of [c:gray]" + count.ToString() + "[c:] foils, which you do not have.", "[c:gray]" + value.DisplayedNameLocalized + "[c:]需要[c:gray]" + count.ToString() + "[c:]張碎箔，你沒有足夠的碎箔。", Language.ChineseTraditional);
+                    text.Localized.Add("[c:gray]{name}[c:] requires you pay it's cost in [c:gray]foils[c:], that which you have [c:gray]" + count.ToString() + "[c:].", "[c:gray]{name}[c:]的費用需以[c:gray]碎箔[c:]支付，你目前有[c:gray]" + count.ToString() + "[c:]張。");
+                    text.Localized.Add("That [c:gray]{name}[c:] has the cost of [c:gray]" + count.ToString() + "[c:] foils, which you do not have.", "[c:gray]{name}[c:]需要[c:gray]" + count.ToString() + "[c:]張碎箔，你沒有足夠的碎箔。");
                 }
             }
 
@@ -1257,12 +1258,9 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Was the ol' slot machine not enough for you?", "那臺老角子機還滿足不了你嗎？", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "I guess we shall bring in some more heavy hitters so to say...", "看來得再請些更強的打手來了……", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Lets get those powerhouses out of the way first!", "先把那些強大的傢伙清出去吧！", Language.ChineseTraditional);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:R]" + kvp.Key + "[c:]";
-                string value = "[c:R]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Oh dear, you've made " + key + " quite angry.", "哎呀，你把" + value + "惹得很生氣。", Language.ChineseTraditional);
-            }
+            var undeadCards = MultilingualTranslationRuntime.CreateStaticText();
+            foreach (var card in Cards) undeadCards.AddName(card.Key, card.Value);
+            undeadCards.Add("Oh dear, you've made [c:R]{name}[c:] quite angry.", "哎呀，你把[c:R]{name}[c:]惹得很生氣。");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "NO? A TERRIBLE FATE WILL AWAIT YOU", "不願意？可怕的命運正等著你。", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "I FEEL WATCHED SOMEHOW", "總覺得有什麼在注視我。", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "AN ANCIENT ENERGY DEMANDS YOUR SACRIFICE", "一股古老的能量要求你獻祭。", Language.ChineseTraditional);
@@ -1414,25 +1412,15 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "YOUR WEAK SPIRITS SHALL NOT HAUNT ME NO MORE.", "你那些弱小靈體，再也別想纏住我。", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "DEATH TOUCH WON'T HELP YOU HERE DEAR.\nI MADE THESE GIANTS SPECIAL, IMMUNE TO QUITE A FEW DIFFERENT TRICKS!", "親愛的，死亡之觸在這裡可沒用。\n這些巨人可是我特製的，對不少把戲都免疫！", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THE BONELORD CANNOT BE POSSESSED!", "白骨領主不可能被附身！", Language.ChineseTraditional);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:B]" + kvp.Key + "[c:]";
-                string value = "[c:B]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", value + "凍得結結實實，恐怕很難潛水！", Language.ChineseTraditional);
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", value + "動不了，就沒法附身！", Language.ChineseTraditional);
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", value + "凍得結實，恐怕很難用鉤子！", Language.ChineseTraditional);
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " FINALLY! TO GET RID OF THAT FOUL SMELL!", value + "終於！可以擺脫那股惡臭了！", Language.ChineseTraditional);
-            }
+            undeadCards.Add("[c:B]{name}[c:] MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", "[c:B]{name}[c:]凍得結結實實，恐怕很難潛水！");
+            undeadCards.Add("[c:B]{name}[c:] CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", "[c:B]{name}[c:]動不了，就沒法附身！");
+            undeadCards.Add("[c:B]{name}[c:] WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", "[c:B]{name}[c:]凍得結實，恐怕很難用鉤子！");
+            undeadCards.Add("[c:B]{name}[c:] FINALLY! TO GET RID OF THAT FOUL SMELL!", "[c:B]{name}[c:]終於！可以擺脫那股惡臭了！");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "LETS [c:R]HEAT[c:] UP SOME CARDS!", "來替卡牌[c:R]加熱[c:]吧！", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Y-Your strikes are only making me [c:B]c-colder[c:]!", "你、你的攻擊只會讓我[c:B]更、更冷[c:]！", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "IT'S TIME FOR YOUR CARDS TO FREEZE! [c:B]CHILLED[c:] TO THE BONE!", "你的卡牌該結冰了！[c:B]寒冷刺骨[c:]！", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "ALL THIS [c:bB]ICE[c:] IS TAKING UP TOO MUCH SPACE!", "這些[c:bB]冰塊[c:]太佔地方了！", Language.ChineseTraditional);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:bR]" + kvp.Key + "[c:]";
-                string value = "[c:bR]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "YARRRR, I WILL ENJOY THE KABOOM OF " + key, "呀哈哈，我會好好欣賞" + value + "的爆炸！", Language.ChineseTraditional);
-            }
+            undeadCards.Add("YARRRR, I WILL ENJOY THE KABOOM OF [c:bR]{name}[c:]", "呀哈哈，我會好好欣賞[c:bR]{name}[c:]的爆炸！");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "BOIL ME ORANGES, THERES A-WAVES COMIN!", "煮我的橙子啊，浪頭來啦！", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THESE WAVES WILL PUSH YE CARD OFF THE BOARD, BACK TO YER HAND!", "浪頭會把你的卡牌衝離檯面，送回手牌！", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THIS PIRATE CANNOT BE TAKEN BACK UP BY THE WAVES! BUT EVEN THE ZESTIEST OF PIRATES WILL BE SHAKEN UP!", "這海盜可不會被浪頭捲走！但再有勁的海盜，也免不了被晃得七葷八素！", Language.ChineseTraditional);
@@ -1442,12 +1430,7 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "PLEASE, WON'T YOU SPARE SOME BONES FOR A POOR GHOUL LIKE ME?", "求求你，不能施捨幾根骨頭給我這可憐的食屍鬼嗎？", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "OH, HOW SAD. YOUR HAMMER COULD NOT BREAK THE ICE, AND SHATTERED", "喔，真可惜。你的錘子沒能破冰，自己倒碎了。", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THE FRAIL THING WILL SHATTER AFTER EXCESSIVE USE. THREE STRIKES, AND IT'S OUT, FOR THIS BATTLE AT LEAST.", "這東西太脆弱，用太多就會碎。敲三次就報廢了，至少這場戰鬥不能再用。", Language.ChineseTraditional);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:lGr]" + kvp.Key + "[c:]";
-                string value = "[c:lGr]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Oh... it will be rather difficult to haunt " + key + " with their abilities at max capacity.", "喔……要在" + value + "能力全開的時候附身，恐怕很難。", Language.ChineseTraditional);
-            }
+            undeadCards.Add("Oh... it will be rather difficult to haunt [c:lGr]{name}[c:] with their abilities at max capacity.", "喔……要在[c:lGr]{name}[c:]能力全開的時候附身，恐怕很難。");
             foreach (var value in Cards.Values)
             {
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "OH DEAR! LOOKS LIKE YOU HAVE HOOKED SOMETHING OUT OF " + value + "!", "天啊！看來你從" + value + "裡釣出了什麼！", Language.ChineseTraditional);
@@ -2397,10 +2380,9 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your olden sigils shant be of any use in this battle.", "你原本的印記，在這場戰鬥派不上用場。", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "As the smoke of combat clears, the mysterious runes reveal themselves to you.", "戰鬥的硝煙散去，神祕符文在你面前顯現。", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Ah, but this one does not interest the runes.", "啊，但符文對這張不感興趣。", Language.ChineseTraditional);
-            foreach (var kvp in Cards)
-            {
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The pact takes its effect on your " + kvp.Key + "..", "契約正對你的" + kvp.Value + "生效……", Language.ChineseTraditional);
-            }
+            var spellCards = MultilingualTranslationRuntime.CreateStaticText();
+            foreach (var card in Cards) spellCards.AddName(card.Key, card.Value);
+            spellCards.Add("The pact takes its effect on your {name}..", "契約正對你的{name}生效……");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The sigil, replaced, for better or for worse.", "印記換了，究竟是好是壞，難說。", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:g3]Hmm..?[c:] [c:g1]Another[c:] [c:g3]student[c:] [c:g1]here?[c:]", "[c:g3]唔……？[c:][c:g1]又有[c:][c:g3]學徒[c:][c:g1]來了？[c:]", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:g3]Have[c:] [c:g1]you[c:] [c:g3]come[c:] [c:g1]to[c:] [c:g3]assist[c:] [c:g1]my[c:] [c:g3]studies?[c:]", "[c:g3]你[c:][c:g1]是[c:][c:g3]來[c:][c:g1]幫助[c:][c:g3]我[c:][c:g1]做[c:][c:g3]研究的嗎？[c:]", Language.ChineseTraditional);
@@ -2626,6 +2608,7 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The choice is yours.", "由你決定。", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:g1]Ethereal Sigils[c:] hover around the grounds.", "[c:g1]虛空印記[c:]在場地周圍飄浮。", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You may use them to predict a possible outcome..", "你可以用它們預測可能的結果……", Language.ChineseTraditional);
+            var enchantments = MultilingualTranslationRuntime.CreateStaticText();
             foreach (var value in Cards.Values)
             {
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " has been burdened with Glass Cannon!", "你的" + value + "受到了玻璃大砲的詛咒！", Language.ChineseTraditional);
@@ -2633,11 +2616,12 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " has been blessed!", "你的" + value + "得到了祝福！", Language.ChineseTraditional);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " has been burdened!", "你的" + value + "受到了詛咒！", Language.ChineseTraditional);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " is now free.. But more unstable..", "你的" + value + "現在免除費用……但更不穩定了……", Language.ChineseTraditional);
-                foreach (var kvp in Abilities)
-                {
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your" + value + " has been blessed with " + kvp.Key + "!", "你的" + value + "得到了" + kvp.Value + "的祝福！", Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your" + value + " has been burdened with " + kvp.Key + "!", "你的" + value + "受到了" + kvp.Value + "的詛咒！", Language.ChineseTraditional);
-                }
+                enchantments.AddName(value, value);
+            }
+            foreach (var kvp in Abilities)
+            {
+                enchantments.Add("Your{name} has been blessed with " + kvp.Key + "!", "你的{name}得到了" + kvp.Value + "的祝福！");
+                enchantments.Add("Your{name} has been burdened with " + kvp.Key + "!", "你的{name}受到了" + kvp.Value + "的詛咒！");
             }
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The [c:g1]Sacrifical Grounds[c:] stand before you.\nLegends tell of cards growing exponentially in power here, under the right circumstances..", "[c:g1]獻祭之地[c:]就在你面前。\n傳說，只要條件適合，卡牌的力量便能在此成倍增長……", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, ".. However, it appears that you don't have anything to offer to the enchanted grounds..", "……不過，看來你沒有東西能獻給這片附魔之地……", Language.ChineseTraditional);
@@ -2673,12 +2657,9 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Now your spell will last forever..", "現在，你的法術就能永遠留存了……", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "So, you truly wish to release that tyrant..", "所以，你當真想釋放那個暴君……", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "I hope you understand the type of power you are dealing with..", "希望你明白，自己正在碰觸何等力量……", Language.ChineseTraditional);
-            foreach (var kvp in Cards)
+            foreach (var kvp2 in Abilities)
             {
-                foreach (var kvp2 in Abilities)
-                {
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + kvp.Key + " is now free of its " + kvp2.Key + "...", "你的" + kvp.Value + "擺脫了" + kvp2.Value + "……", Language.ChineseTraditional);
-                }
+                spellCards.Add("Your {name} is now free of its " + kvp2.Key + "...", "你的{name}擺脫了" + kvp2.Value + "……");
             }
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Hmm.. The essence of that sigil does not resonate with your card..", "嗯……這個印記的精髓與你的卡牌並不契合……", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "..It appears nothing was gained", "……看來什麼也沒得到。", Language.ChineseTraditional);
@@ -2773,22 +2754,19 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The released Master Magnus approaches.", "被釋放的偉大大師正在逼近。", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Careful. That horrible master is here.", "小心，那個可怕的大師來了。", Language.ChineseTraditional);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Master Magnus has arrived. Be cautious.", "偉大大師已經到了。務必小心。", Language.ChineseTraditional);
-            foreach (var kvp in Cards)
+            foreach (var card in Cards)
             {
-                var key = kvp.Key;
-                var value = kvp.Value;
-                foreach (var kv in CardsDescription[key])
+                foreach (var description in CardsDescription[card.Key])
                 {
-                    var descKey = kv.Key;
-                    var descValue = kv.Value;
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You glance at a " + key + ". " + descKey, "你瞥了一眼" + value + "。" + descValue, Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "A " + key + " appears from within the portrait. " + descKey, "一隻" + value + "從肖像中出現。" + descValue, Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You gaze at a " + key + ". " + descKey, "你凝視著" + value + "。" + descValue, Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You glance at an " + key + ". " + descKey, "你瞥了一眼" + value + "。" + descValue, Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "An " + key + " appears from within the portrait. " + descKey, "一隻" + value + "從肖像中出現。" + descValue, Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You gaze at an " + key + ". " + descKey, "你凝視著" + value + "。" + descValue, Language.ChineseTraditional);
+                    spellCards.AddDescription(card.Key, card.Value, description.Key, description.Value);
                 }
             }
+            spellCards.Add("You glance at a {name}. {description}", "你瞥了一眼{name}。{description}");
+            spellCards.Add("A {name} appears from within the portrait. {description}", "一隻{name}從肖像中出現。{description}");
+            spellCards.Add("You gaze at a {name}. {description}", "你凝視著{name}。{description}");
+            spellCards.Add("You glance at an {name}. {description}", "你瞥了一眼{name}。{description}");
+            spellCards.Add("An {name} appears from within the portrait. {description}", "一隻{name}從肖像中出現。{description}");
+            spellCards.Add("You gaze at an {name}. {description}", "你凝視著{name}。{description}");
 
             // ShowThenClear
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Choose wisely.", "明智地選擇。", Language.ChineseTraditional);
@@ -8805,6 +8783,7 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
             P03InKayceesModMod.RegisterCardPart("Practice", "陪練");
             P03InKayceesModMod.RegisterCardPart("Stim", "激勵");
 
+            var scoredCards = MultilingualTranslationRuntime.CreateStaticText();
             foreach (var value in P03InKayceesModMod.Cards)
             {
                 string name;
@@ -8823,12 +8802,13 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Beta " + value.Key, value.Value + "測試版", Language.ChineseTraditional);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Lesser " + value.Key, "幼小的" + value.Value, Language.ChineseTraditional);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Elder " + value.Key, "長老" + value.Value, Language.ChineseTraditional);
-                for (int score = 0; score <= 100; score++)
-                {
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, value.Key + " " + score.ToString() + ".0", value.Value + " " + score.ToString() + ".0", Language.ChineseTraditional);
-                }
+                scoredCards.AddName(value.Key, value.Value);
                 //string[] array = value.Key.Split(new char[] { ' ', '-' });
                 //Debug.Log(((array.Length > 1) ? (array[0].ToLowerInvariant().Contains("gem") ? array[1] : array[0]) : (value.Key.Contains("bot") ? value.Key.Replace("bot", "") : value.Key)) + ", " + value.Key + ", " + value.Value);
+            }
+            for (int score = 0; score <= 100; score++)
+            {
+                scoredCards.Add("{name} " + score.ToString() + ".0", "{name} " + score.ToString() + ".0");
             }
 
             // DialogueEvent
@@ -9248,6 +9228,16 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
                 {"Sir ", "爵士"},
                 {"Madame ", "夫人"}
             };
+            var bountyText = MultilingualTranslationRuntime.CreateStaticText();
+            bountyText.Add("But this ain't the last of {name}!", "但{name}還沒有完！");
+            bountyText.Add("{name}. Seeking revenge..", "{name}。前來復仇……");
+            bountyText.Add("The one who destroyed {name}... You won't get away with it again.", "毀掉{name}的傢伙……這次你逃不掉了。");
+            bountyText.Add("Didn't expect to see {name} again, did ya?", "沒想到會再見到{name}吧？");
+            bountyText.Add("Unfortunately, {name} is back.", "很不幸，{name}回來了。");
+            bountyText.Add("They call me.. {name}.. You can't defeat ME!", "他們叫我……{name}……你打不倒我！");
+            bountyText.Add("Let's see you stop {name}.", "讓我看看你怎麼阻止{name}。");
+            bountyText.Add("Just remember that {name} can not be defeated.", "記住，{name}是打不倒的。");
+            bountyText.Add("{name} will be your executioner for the evening.", "今晚{name}就是你的行刑者。");
             foreach (var n in bountyName)
             {
                 foreach (var s in bountySuffix)
@@ -9255,29 +9245,13 @@ namespace SimplifiedChineseLanguagePack.Languages.ChineseTraditional
                     var name = n.Key + s.Key;
                     var namechinese = n.Value + s.Value;
                     SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name, namechinese, Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "But this ain't the last of " + name + "!", "但" + namechinese + "還沒有完！", Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + ". Seeking revenge..", namechinese + "。前來復仇……", Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The one who destroyed " + name + "... You won't get away with it again.", "毀掉" + namechinese + "的傢伙……這次你逃不掉了。", Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Didn't expect to see " + name + " again, did ya?", "沒想到會再見到" + namechinese + "吧？", Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Unfortunately, " + name + " is back.", "很不幸，" + namechinese + "回來了。", Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "They call me.. " + name + ".. You can't defeat ME!", "他們叫我……" + namechinese + "……你打不倒我！", Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Let's see you stop " + name + ".", "讓我看看你怎麼阻止" + namechinese + "。", Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Just remember that " + name + " can not be defeated.", "記住，" + namechinese + "是打不倒的。", Language.ChineseTraditional);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + " will be your executioner for the evening.", "今晚" + namechinese + "就是你的行刑者。", Language.ChineseTraditional);
+                    bountyText.AddName(name, namechinese);
                     foreach (var p in bountyPrefix)
                     {
                         name = p.Key + name;
                         namechinese = p.Value + namechinese;
                         SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name, namechinese, Language.ChineseTraditional);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "But this ain't the last of " + name + "!", "但" + namechinese + "還沒有完！", Language.ChineseTraditional);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + ". Seeking revenge..", namechinese + "。前來復仇……", Language.ChineseTraditional);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The one who destroyed " + name + "... You won't get away with it again.", "毀掉" + namechinese + "的傢伙……這次你逃不掉了。", Language.ChineseTraditional);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Didn't expect to see " + name + " again, did ya?", "沒想到會再見到" + namechinese + "吧？", Language.ChineseTraditional);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Unfortunately, " + name + " is back.", "很不幸，" + namechinese + "回來了。", Language.ChineseTraditional);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "They call me.. " + name + ".. You can't defeat ME!", "他們叫我……" + namechinese + "……你打不倒我！", Language.ChineseTraditional);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Let's see you stop " + name + ".", "讓我看看你怎麼阻止" + namechinese + "。", Language.ChineseTraditional);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Just remember that " + name + " can not be defeated.", "記住，" + namechinese + "是打不倒的。", Language.ChineseTraditional);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + " will be your executioner for the evening.", "今晚" + namechinese + "就是你的行刑者。", Language.ChineseTraditional);
+                        bountyText.AddName(name, namechinese);
                     }
                 }
             }

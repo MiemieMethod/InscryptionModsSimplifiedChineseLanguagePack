@@ -163,94 +163,96 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
             }
 
             // Mod callers use different card-name getters at different stages.
-            Dictionary<GemType, string> stageGemTypesEn = new Dictionary<GemType, string>
+            var text = source == null ? MultilingualTranslationRuntime.PostText : null;
+            if (text != null)
             {
-                { GemType.Orange, "Оранжевый" },
-                { GemType.Blue, "Синий" },
-                { GemType.Green, "Зелёный" },
-            };
-            Dictionary<GemType, string> stageGemTypes = new Dictionary<GemType, string>
-            {
-                { GemType.Orange, "оранжевого" },
-                { GemType.Blue, "синего" },
-                { GemType.Green, "зелёного" },
-            };
+                Dictionary<GemType, string> stageGemTypesEn = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "Оранжевый" },
+                    { GemType.Blue, "Синий" },
+                    { GemType.Green, "Зелёный" },
+                };
+                Dictionary<GemType, string> stageGemTypes = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "оранжевого" },
+                    { GemType.Blue, "синего" },
+                    { GemType.Green, "зелёного" },
+                };
+                text.Localized.Add("TORN FROM ITS ETERNAL RESPITE WITH A RELUCTANT GROAN, THE [c:R]{name}[c:] SHAMBLES BACK TO ITS RIGHTFUL PLACE AMONG YOUR HORDE.", "С НЕОХОТНЫМ СТОНОМ ВЫРВАННЫЙ ИЗ ВЕЧНОГО ПОКОЯ, [c:R]{name}[c:] КОВЫЛЯЕТ ОБРАТНО НА СВОЁ МЕСТО В ТВОЕЙ ОРДЕ НЕЖИТИ.");
+                text.Localized.Add("THE BITTER CHILL MIGHT HURT, BUT IT WON'T SLOW DOWN {name}!", "ЛЮТЫЙ ХОЛОД МОЖЕТ РАНИТЬ, НО НЕ ЗАМЕДЛИТ {name}!");
+                text.Localized.Add("YOU EVER SO CAREFULLY PULL THE [c:bR]{name}[c:] AWAY FROM THE ELECTRICITY AND LEAVE.", "ТЫ ОЧЕНЬ ОСТОРОЖНО ВЫВОДИШЬ [c:bR]{name}[c:] ИЗ-ПОД ТОКА И УХОДИШЬ.");
+                text.English.Add("Oh dear, you've made [c:R]{name}[c:] quite angry.", "Ох, ты сильно разозлил персонажа [c:R]{name}[c:].");
+                text.Raw.Add("[c:B]{name}[c:] MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", "Существу [c:B]{name}[c:] будет трудно погрузиться, если оно замёрзло насквозь!");
+                text.Raw.Add("[c:B]{name}[c:] CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", "Существо [c:B]{name}[c:] не сможет вселиться ни в кого, если не может двигаться!");
+                text.Raw.Add("[c:B]{name}[c:] WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", "Существу [c:B]{name}[c:] будет трудно что-либо подцепить, если оно замёрзло насквозь!");
+                text.Raw.Add("[c:B]{name}[c:] FINALLY! TO GET RID OF THAT FOUL SMELL!", "[c:B]{name}[c:]: НАКОНЕЦ-ТО! МОЖНО ИЗБАВИТЬСЯ ОТ ЭТОЙ ВОНИ!");
+                text.Raw.Add("YARRRR, I WILL ENJOY THE KABOOM OF [c:bR]{name}[c:]", "АРРР, Я НАСЛАЖУСЬ ВЗРЫВОМ [c:bR]{name}[c:]");
+                text.English.Add("Oh... it will be rather difficult to haunt [c:lGr]{name}[c:] with their abilities at max capacity.", "Ох... будет довольно трудно вселиться в существо [c:lGr]{name}[c:], пока его способности на пределе.");
+                text.Localized.Add("OH DEAR! LOOKS LIKE YOU HAVE HOOKED SOMETHING OUT OF {name}!", "О БОЖЕ! ПОХОЖЕ, ТЫ ЧТО-ТО ВЫЛОВИЛ ИЗ {name}!");
+                text.Localized.Add("The Bonelord has been generous.\n[c:bR]{name}[c:] bone cost has decreased!", "Повелитель костей был щедр.\nСтоимость в костях для [c:bR]{name}[c:] снизилась!");
+                text.Localized.Add("The Bonelord has been generous.\n[c:bR]{name}[c:] base health has increased!", "Повелитель костей был щедр.\nБазовое здоровье [c:bR]{name}[c:] увеличилось!");
+                text.Localized.Add("Oh dear, it looks like [c:bR]{name}[c:] bone cost has decreased!", "Ох, кажется, стоимость в костях для [c:bR]{name}[c:] снизилась!");
+                text.Localized.Add("The Bonelord has been generous.\n[c:bR]{name}[c:] bone cost has decreased greatly!", "Повелитель костей был щедр.\nСтоимость в костях для [c:bR]{name}[c:] значительно снизилась!");
+                text.Localized.Add("The Bonelord has been very generous.\n[c:bR]{name}[c:] base health has increased greatly!", "Повелитель костей был очень щедр.\nБазовое здоровье [c:bR]{name}[c:] значительно увеличилось!");
+                text.Localized.Add("The Bonelord has been very generous.\n[c:bR]{name}[c:] base attack has increased!", "Повелитель костей был очень щедр.\nБазовая атака [c:bR]{name}[c:] увеличилась!");
+                text.Raw.Add("The pact takes its effect on your {name}..", "Договор действует на карту {name}...");
+                text.Localized.Add("Your{name} sits on the enchanted grounds...\nYou could either leave it there, to enchant it..", "Твоя карта {name} стоит на зачарованной земле...\nТы можешь оставить её здесь, чтобы наложить чары...");
+                text.Localized.Add("Your {name} has been burdened with Glass Cannon!", "Твоя карта {name} получила проклятие «Стеклянная пушка»!");
+                text.Localized.Add("Your {name} has been burdened with Tank!", "Твоя карта {name} получила проклятие «Танк»!");
+                text.Localized.Add("Your {name} has been blessed!", "Твоя карта {name} получила благословение!");
+                text.Localized.Add("Your {name} has been burdened!", "Твоя карта {name} получила проклятие!");
+                text.Localized.Add("Your {name} is now free.. But more unstable..", "Твоя карта {name} теперь бесплатна... Но стала менее стабильной...");
+                text.Localized.Add("Your {name} wields no mana.", "У твоей карты {name} нет маны.");
+                text.Localized.Add("The {name} has no mana.", "У карты {name} нет маны.");
+                text.Raw.Add("You glance at a {name}. {description}", "Ты бросаешь взгляд на карту {name}. {description}");
+                text.Raw.Add("A {name} appears from within the portrait. {description}", "Из портрета появляется карта {name}. {description}");
+                text.Raw.Add("You gaze at a {name}. {description}", "Ты пристально смотришь на карту {name}. {description}");
+                text.Raw.Add("You glance at an {name}. {description}", "Ты бросаешь взгляд на карту {name}. {description}");
+                text.Raw.Add("An {name} appears from within the portrait. {description}", "Из портрета появляется карта {name}. {description}");
+                text.Raw.Add("You gaze at an {name}. {description}", "Ты пристально смотришь на карту {name}. {description}");
+                foreach (var gemType in stageGemTypes.Keys)
+                {
+                    text.Localized.Add("You'll need two " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems to play your {name}.", "Для розыгрыша карты {name} нужны два самоцвета цвета " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color>.");
+                }
+                foreach (var gemType in stageGemTypes.Keys)
+                {
+                    text.Localized.Add("You don't have enough " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems on the board to play that {name}.", "На столе недостаточно самоцветов цвета " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color>, чтобы разыграть карту {name}.");
+                }
+            }
 
             foreach (var value in cards)
             {
                 if (!value.HasDisplayedNameEnglish) continue;
-                string localizedDescription = Localize(value.Description);
-                Translate(GUID, null, "TORN FROM ITS ETERNAL RESPITE WITH A RELUCTANT GROAN, THE " + ("[c:R]" + value.DisplayedNameLocalized + "[c:]") + " SHAMBLES BACK TO ITS RIGHTFUL PLACE AMONG YOUR HORDE.", "С НЕОХОТНЫМ СТОНОМ ВЫРВАННЫЙ ИЗ ВЕЧНОГО ПОКОЯ, " + ("[c:R]" + value.DisplayedNameLocalized + "[c:]") + " КОВЫЛЯЕТ ОБРАТНО НА СВОЁ МЕСТО В ТВОЕЙ ОРДЕ НЕЖИТИ.", Language.Russian);
-                Translate(GUID, null, "THE BITTER CHILL MIGHT HURT, BUT IT WON'T SLOW DOWN " + value.DisplayedNameLocalized + "!", "ЛЮТЫЙ ХОЛОД МОЖЕТ РАНИТЬ, НО НЕ ЗАМЕДЛИТ " + value.DisplayedNameLocalized + "!", Language.Russian);
-                Translate(GUID, null, "YOU EVER SO CAREFULLY PULL THE " + ("[c:bR]" + value.DisplayedNameLocalized + "[c:]") + " AWAY FROM THE ELECTRICITY AND LEAVE.", "ТЫ ОЧЕНЬ ОСТОРОЖНО ВЫВОДИШЬ " + ("[c:bR]" + value.DisplayedNameLocalized + "[c:]") + " ИЗ-ПОД ТОКА И УХОДИШЬ.", Language.Russian);
-                Translate(GUID, null, "Oh dear, you've made " + ("[c:R]" + value.DisplayedNameEnglish + "[c:]") + " quite angry.", "Ох, ты сильно разозлил персонажа " + ("[c:R]" + value.DisplayedNameLocalized + "[c:]") + ".", Language.Russian);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", "Существу " + ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + " будет трудно погрузиться, если оно замёрзло насквозь!", Language.Russian);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", "Существо " + ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + " не сможет вселиться ни в кого, если не может двигаться!", Language.Russian);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", "Существу " + ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + " будет трудно что-либо подцепить, если оно замёрзло насквозь!", Language.Russian);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " FINALLY! TO GET RID OF THAT FOUL SMELL!", ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + ": НАКОНЕЦ-ТО! МОЖНО ИЗБАВИТЬСЯ ОТ ЭТОЙ ВОНИ!", Language.Russian);
-                Translate(GUID, null, "YARRRR, I WILL ENJOY THE KABOOM OF " + ("[c:bR]" + value.DisplayedName + "[c:]"), "АРРР, Я НАСЛАЖУСЬ ВЗРЫВОМ " + ("[c:bR]" + value.DisplayedNameLocalized + "[c:]"), Language.Russian);
-                Translate(GUID, null, "Oh... it will be rather difficult to haunt " + ("[c:lGr]" + value.DisplayedNameEnglish + "[c:]") + " with their abilities at max capacity.", "Ох... будет довольно трудно вселиться в существо " + ("[c:lGr]" + value.DisplayedNameLocalized + "[c:]") + ", пока его способности на пределе.", Language.Russian);
-                Translate(GUID, null, "OH DEAR! LOOKS LIKE YOU HAVE HOOKED SOMETHING OUT OF " + value.DisplayedNameLocalized + "!", "О БОЖЕ! ПОХОЖЕ, ТЫ ЧТО-ТО ВЫЛОВИЛ ИЗ " + value.DisplayedNameLocalized + "!", Language.Russian);
-                Translate(GUID, null, "The Bonelord has been generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] bone cost has decreased!", "Повелитель костей был щедр.\nСтоимость в костях для [c:bR]" + value.DisplayedNameLocalized + "[c:] снизилась!", Language.Russian);
-                Translate(GUID, null, "The Bonelord has been generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] base health has increased!", "Повелитель костей был щедр.\nБазовое здоровье [c:bR]" + value.DisplayedNameLocalized + "[c:] увеличилось!", Language.Russian);
-                Translate(GUID, null, "Oh dear, it looks like [c:bR]" + value.DisplayedNameLocalized + "[c:] bone cost has decreased!", "Ох, кажется, стоимость в костях для [c:bR]" + value.DisplayedNameLocalized + "[c:] снизилась!", Language.Russian);
-                Translate(GUID, null, "The Bonelord has been generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] bone cost has decreased greatly!", "Повелитель костей был щедр.\nСтоимость в костях для [c:bR]" + value.DisplayedNameLocalized + "[c:] значительно снизилась!", Language.Russian);
-                Translate(GUID, null, "The Bonelord has been very generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] base health has increased greatly!", "Повелитель костей был очень щедр.\nБазовое здоровье [c:bR]" + value.DisplayedNameLocalized + "[c:] значительно увеличилось!", Language.Russian);
-                Translate(GUID, null, "The Bonelord has been very generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] base attack has increased!", "Повелитель костей был очень щедр.\nБазовая атака [c:bR]" + value.DisplayedNameLocalized + "[c:] увеличилась!", Language.Russian);
-                Translate(GUID, null, "The pact takes its effect on your " + value.DisplayedName + "..", "Договор действует на карту " + value.DisplayedNameLocalized + "...", Language.Russian);
-                Translate(GUID, null, "Your" + value.DisplayedNameLocalized + " sits on the enchanted grounds...\nYou could either leave it there, to enchant it..", "Твоя карта " + value.DisplayedNameLocalized + " стоит на зачарованной земле...\nТы можешь оставить её здесь, чтобы наложить чары...", Language.Russian);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been burdened with Glass Cannon!", "Твоя карта " + value.DisplayedNameLocalized + " получила проклятие «Стеклянная пушка»!", Language.Russian);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been burdened with Tank!", "Твоя карта " + value.DisplayedNameLocalized + " получила проклятие «Танк»!", Language.Russian);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been blessed!", "Твоя карта " + value.DisplayedNameLocalized + " получила благословение!", Language.Russian);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been burdened!", "Твоя карта " + value.DisplayedNameLocalized + " получила проклятие!", Language.Russian);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " is now free.. But more unstable..", "Твоя карта " + value.DisplayedNameLocalized + " теперь бесплатна... Но стала менее стабильной...", Language.Russian);
                 Translate(GUID, null, "Your" + value.DisplayedNameLocalized + " has been blessed with {0}!", "Твоя карта " + value.DisplayedNameLocalized + " получила благословение «{0}»!", Language.Russian);
                 Translate(GUID, null, "Your" + value.DisplayedNameLocalized + " has been burdened with {0}!", "Твоя карта " + value.DisplayedNameLocalized + " получила проклятие «{0}»!", Language.Russian);
                 Translate(GUID, null, "Your " + value.DisplayedName + " is now free of its {0}...", "Твоя карта " + value.DisplayedNameLocalized + " избавилась от «{0}»...", Language.Russian);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " wields no mana.", "У твоей карты " + value.DisplayedNameLocalized + " нет маны.", Language.Russian);
-                Translate(GUID, null, "The " + value.DisplayedNameLocalized + " has no mana.", "У карты " + value.DisplayedNameLocalized + " нет маны.", Language.Russian);
-                Translate(GUID, null, "You glance at a " + value.DisplayedName + ". " + value.Description, "Ты бросаешь взгляд на карту " + value.DisplayedNameLocalized + ". " + localizedDescription, Language.Russian);
-                Translate(GUID, null, "A " + value.DisplayedName + " appears from within the portrait. " + value.Description, "Из портрета появляется карта " + value.DisplayedNameLocalized + ". " + localizedDescription, Language.Russian);
-                Translate(GUID, null, "You gaze at a " + value.DisplayedName + ". " + value.Description, "Ты пристально смотришь на карту " + value.DisplayedNameLocalized + ". " + localizedDescription, Language.Russian);
-                Translate(GUID, null, "You glance at an " + value.DisplayedName + ". " + value.Description, "Ты бросаешь взгляд на карту " + value.DisplayedNameLocalized + ". " + localizedDescription, Language.Russian);
-                Translate(GUID, null, "An " + value.DisplayedName + " appears from within the portrait. " + value.Description, "Из портрета появляется карта " + value.DisplayedNameLocalized + ". " + localizedDescription, Language.Russian);
-                Translate(GUID, null, "You gaze at an " + value.DisplayedName + ". " + value.Description, "Ты пристально смотришь на карту " + value.DisplayedNameLocalized + ". " + localizedDescription, Language.Russian);
-                foreach (var gemType in stageGemTypes.Keys)
-                {
-                    Translate(GUID, null, "You'll need two " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems to play your " + value.DisplayedNameLocalized + ".", "Для розыгрыша карты " + value.DisplayedNameLocalized + " нужны два самоцвета цвета " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color>.", Language.Russian);
-                }
-                foreach (var gemType in stageGemTypes.Keys)
-                {
-                    Translate(GUID, null, "You don't have enough " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems on the board to play that " + value.DisplayedNameLocalized + ".", "На столе недостаточно самоцветов цвета " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color>, чтобы разыграть карту " + value.DisplayedNameLocalized + ".", Language.Russian);
-                }
             }
 
             // NevernamedsSigilarium
             if (source == null) Debug.Log("Post Register Translations for NevernamedsSigilarium");
-            Dictionary<GemType, string> gemTypesEn = new Dictionary<GemType, string>
+            if (text != null)
             {
-                { GemType.Orange, "Оранжевый" },
-                { GemType.Blue, "Синий" },
-                { GemType.Green, "Зелёный" },
-            };
-            Dictionary<GemType, string> gemTypes = new Dictionary<GemType, string>
-            {
-                { GemType.Orange, "оранжевого" },
-                { GemType.Blue, "синего" },
-                { GemType.Green, "зелёного" },
-            };
-            foreach (var value in cards)
-            {
-                if (!value.HasDisplayedNameEnglish) continue;
+                Dictionary<GemType, string> gemTypesEn = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "Оранжевый" },
+                    { GemType.Blue, "Синий" },
+                    { GemType.Green, "Зелёный" },
+                };
+                Dictionary<GemType, string> gemTypes = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "оранжевого" },
+                    { GemType.Blue, "синего" },
+                    { GemType.Green, "зелёного" },
+                };
                 foreach (var gemType in gemTypes.Keys)
                 {
-                    Translate(GUID, null, "You need two " + HintsHandler.GetColorCodeForGem(gemType) + gemTypesEn[gemType] + " </color> gems to play that " + value.DisplayedNameLocalized, "Для розыгрыша карты " + value.DisplayedNameLocalized + " нужны два самоцвета цвета " + HintsHandler.GetColorCodeForGem(gemType) + gemTypes[gemType] + "</color>.", Language.Russian);
+                    text.Localized.Add("You need two " + HintsHandler.GetColorCodeForGem(gemType) + gemTypesEn[gemType] + " </color> gems to play that {name}", "Для розыгрыша карты {name} нужны два самоцвета цвета " + HintsHandler.GetColorCodeForGem(gemType) + gemTypes[gemType] + "</color>.");
                 }
-                Translate(GUID, null, "Your [c:bR]" + value.DisplayedName + "[c:] seems empowered by your sacrifice.", "Похоже, твоя карта [c:bR]" + value.DisplayedNameLocalized + "[c:] усилилась благодаря жертве.", Language.Russian);
-                Translate(GUID, null, "Your " + value.DisplayedName + " was empowered!", "Твоя карта " + value.DisplayedNameLocalized + " усилилась!", Language.Russian);
-                Translate(GUID, null, "Your [c:bR]" + value.DisplayedName + "[c:] seems bolstered by your sacrifice.", "Похоже, твоя карта [c:bR]" + value.DisplayedNameLocalized + "[c:] укрепилась благодаря жертве.", Language.Russian);
-                Translate(GUID, null, "Your " + value.DisplayedName + " was bolstered!", "Твоя карта " + value.DisplayedNameLocalized + " укрепилась!", Language.Russian);
-                Translate(GUID, null, "You don't have enough gems to play that " + value.DisplayedNameLocalized + "!", "У тебя недостаточно самоцветов, чтобы разыграть карту " + value.DisplayedNameLocalized + "!", Language.Russian);
+                text.Raw.Add("Your [c:bR]{name}[c:] seems empowered by your sacrifice.", "Похоже, твоя карта [c:bR]{name}[c:] усилилась благодаря жертве.");
+                text.Raw.Add("Your {name} was empowered!", "Твоя карта {name} усилилась!");
+                text.Raw.Add("Your [c:bR]{name}[c:] seems bolstered by your sacrifice.", "Похоже, твоя карта [c:bR]{name}[c:] укрепилась благодаря жертве.");
+                text.Raw.Add("Your {name} was bolstered!", "Твоя карта {name} укрепилась!");
+                text.Localized.Add("You don't have enough gems to play that {name}!", "У тебя недостаточно самоцветов, чтобы разыграть карту {name}!");
             }
 
             // P03InKCM
@@ -363,18 +365,17 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
 
             // LifeCostAPI
             if (source == null) Debug.Log("Post Register Translations for LifeCostAPI");
-            foreach (var value in cards)
+            if (text != null)
             {
-                if (!value.HasDisplayedNameEnglish) continue;
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your [c:bG]Scales[c:] are too tipped to play [c:bG]" + value.DisplayedNameLocalized + "[c:].", "Твои [c:bG]весы[c:] слишком сильно склонены против тебя, чтобы разыграть [c:bG]" + value.DisplayedNameLocalized + "[c:].", Language.Russian);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:bG]" + value.DisplayedNameLocalized + "[c:] requires you to pay in life, in which you can not fullfill without killing yourself.", "Карта [c:bG]" + value.DisplayedNameLocalized + "[c:] требует оплаты жизнью; ты не можешь заплатить, не погибнув.", Language.Russian);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You would kill yourself if you played [c:bG]" + value.DisplayedNameLocalized + "[c:]. Your [c:bG]Scales[c:] are too tipped", "Разыграв [c:bG]" + value.DisplayedNameLocalized + "[c:], ты погибнешь. Твои [c:bG]весы[c:] слишком сильно склонены.", Language.Russian);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your [c:bG]Scales[c:] are too tipped and you lack the [c:gray]Foils[c:] to play " + value.DisplayedNameLocalized + ".", "Твои [c:bG]весы[c:] слишком сильно склонены, а [c:gray]фойловых карт[c:] не хватает для розыгрыша " + value.DisplayedNameLocalized + ".", Language.Russian);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You lack the foils to play that [c:gray]" + value.DisplayedNameLocalized + "[c:].", "У тебя недостаточно фойловых карт для розыгрыша [c:gray]" + value.DisplayedNameLocalized + "[c:].", Language.Russian);
+                text.Localized.Add("Your [c:bG]Scales[c:] are too tipped to play [c:bG]{name}[c:].", "Твои [c:bG]весы[c:] слишком сильно склонены против тебя, чтобы разыграть [c:bG]{name}[c:].");
+                text.Localized.Add("[c:bG]{name}[c:] requires you to pay in life, in which you can not fullfill without killing yourself.", "Карта [c:bG]{name}[c:] требует оплаты жизнью; ты не можешь заплатить, не погибнув.");
+                text.Localized.Add("You would kill yourself if you played [c:bG]{name}[c:]. Your [c:bG]Scales[c:] are too tipped", "Разыграв [c:bG]{name}[c:], ты погибнешь. Твои [c:bG]весы[c:] слишком сильно склонены.");
+                text.Localized.Add("Your [c:bG]Scales[c:] are too tipped and you lack the [c:gray]Foils[c:] to play {name}.", "Твои [c:bG]весы[c:] слишком сильно склонены, а [c:gray]фойловых карт[c:] не хватает для розыгрыша {name}.");
+                text.Localized.Add("You lack the foils to play that [c:gray]{name}[c:].", "У тебя недостаточно фойловых карт для розыгрыша [c:gray]{name}[c:].");
                 for (int count = 0; count <= 20; count++)
                 {
-                    Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:gray]" + value.DisplayedNameLocalized + "[c:] requires you pay it's cost in [c:gray]foils[c:], that which you have [c:gray]" + count.ToString() + "[c:].", "Стоимость [c:gray]" + value.DisplayedNameLocalized + "[c:] нужно оплатить [c:gray]фойловыми картами[c:]; у тебя их [c:gray]" + count.ToString() + "[c:].", Language.Russian);
-                    Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "That [c:gray]" + value.DisplayedNameLocalized + "[c:] has the cost of [c:gray]" + count.ToString() + "[c:] foils, which you do not have.", "Карта [c:gray]" + value.DisplayedNameLocalized + "[c:] стоит [c:gray]" + count.ToString() + "[c:] фойловых карт, а у тебя их недостаточно.", Language.Russian);
+                    text.Localized.Add("[c:gray]{name}[c:] requires you pay it's cost in [c:gray]foils[c:], that which you have [c:gray]" + count.ToString() + "[c:].", "Стоимость [c:gray]{name}[c:] нужно оплатить [c:gray]фойловыми картами[c:]; у тебя их [c:gray]" + count.ToString() + "[c:].");
+                    text.Localized.Add("That [c:gray]{name}[c:] has the cost of [c:gray]" + count.ToString() + "[c:] foils, which you do not have.", "Карта [c:gray]{name}[c:] стоит [c:gray]" + count.ToString() + "[c:] фойловых карт, а у тебя их недостаточно.");
                 }
             }
 
@@ -1257,12 +1258,9 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Was the ol' slot machine not enough for you?", "Старого игрового автомата тебе было мало?", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "I guess we shall bring in some more heavy hitters so to say...", "Думаю, придётся выпустить, так сказать, тяжёлую артиллерию...", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Lets get those powerhouses out of the way first!", "Давай сначала уберём с дороги этих силачей!", Language.Russian);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:R]" + kvp.Key + "[c:]";
-                string value = "[c:R]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Oh dear, you've made " + key + " quite angry.", "Ох, ты сильно разозлил персонажа " + value + ".", Language.Russian);
-            }
+            var undeadCards = MultilingualTranslationRuntime.CreateStaticText();
+            foreach (var card in Cards) undeadCards.AddName(card.Key, card.Value);
+            undeadCards.Add("Oh dear, you've made [c:R]{name}[c:] quite angry.", "Ох, ты сильно разозлил персонажа [c:R]{name}[c:].");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "NO? A TERRIBLE FATE WILL AWAIT YOU", "НЕТ? ТЕБЯ ЖДЁТ УЖАСНАЯ УЧАСТЬ.", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "I FEEL WATCHED SOMEHOW", "ПОЧЕМУ-ТО Я ЧУВСТВУЮ НА СЕБЕ ЧЕЙ-ТО ВЗГЛЯД.", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "AN ANCIENT ENERGY DEMANDS YOUR SACRIFICE", "ДРЕВНЯЯ ЭНЕРГИЯ ТРЕБУЕТ ТВОЕЙ ЖЕРТВЫ.", Language.Russian);
@@ -1414,25 +1412,15 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "YOUR WEAK SPIRITS SHALL NOT HAUNT ME NO MORE.", "ТВОИ СЛАБЫЕ ДУХИ БОЛЬШЕ НЕ БУДУТ МЕНЯ ПРЕСЛЕДОВАТЬ.", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "DEATH TOUCH WON'T HELP YOU HERE DEAR.\nI MADE THESE GIANTS SPECIAL, IMMUNE TO QUITE A FEW DIFFERENT TRICKS!", "ПРИКОСНОВЕНИЕ СМЕРТИ ЗДЕСЬ НЕ ПОМОЖЕТ, ДОРОГОЙ.\nЭТИ ВЕЛИКАНЫ У МЕНЯ ОСОБЫЕ: ОНИ НЕВОСПРИИМЧИВЫ КО МНОГИМ УЛОВКАМ!", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THE BONELORD CANNOT BE POSSESSED!", "ПОВЕЛИТЕЛЕМ КОСТЕЙ НЕВОЗМОЖНО ОВЛАДЕТЬ!", Language.Russian);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:B]" + kvp.Key + "[c:]";
-                string value = "[c:B]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", "Существу " + value + " будет трудно погрузиться, если оно замёрзло насквозь!", Language.Russian);
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", "Существо " + value + " не сможет вселиться ни в кого, если не может двигаться!", Language.Russian);
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", "Существу " + value + " будет трудно что-либо подцепить, если оно замёрзло насквозь!", Language.Russian);
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " FINALLY! TO GET RID OF THAT FOUL SMELL!", value + ": НАКОНЕЦ-ТО! МОЖНО ИЗБАВИТЬСЯ ОТ ЭТОЙ ВОНИ!", Language.Russian);
-            }
+            undeadCards.Add("[c:B]{name}[c:] MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", "Существу [c:B]{name}[c:] будет трудно погрузиться, если оно замёрзло насквозь!");
+            undeadCards.Add("[c:B]{name}[c:] CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", "Существо [c:B]{name}[c:] не сможет вселиться ни в кого, если не может двигаться!");
+            undeadCards.Add("[c:B]{name}[c:] WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", "Существу [c:B]{name}[c:] будет трудно что-либо подцепить, если оно замёрзло насквозь!");
+            undeadCards.Add("[c:B]{name}[c:] FINALLY! TO GET RID OF THAT FOUL SMELL!", "[c:B]{name}[c:]: НАКОНЕЦ-ТО! МОЖНО ИЗБАВИТЬСЯ ОТ ЭТОЙ ВОНИ!");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "LETS [c:R]HEAT[c:] UP SOME CARDS!", "ДАВАЙ [c:R]ПОДОГРЕЕМ[c:] ПАРОЧКУ КАРТ!", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Y-Your strikes are only making me [c:B]c-colder[c:]!", "Т-твои удары делают меня лишь [c:B]х-холоднее[c:]!", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "IT'S TIME FOR YOUR CARDS TO FREEZE! [c:B]CHILLED[c:] TO THE BONE!", "ПОРА ТВОИМ КАРТАМ ЗАМЁРЗНУТЬ! [c:B]ПРОМЁРЗНУТЬ[c:] ДО КОСТЕЙ!", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "ALL THIS [c:bB]ICE[c:] IS TAKING UP TOO MUCH SPACE!", "ВЕСЬ ЭТОТ [c:bB]ЛЁД[c:] ЗАНИМАЕТ СЛИШКОМ МНОГО МЕСТА!", Language.Russian);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:bR]" + kvp.Key + "[c:]";
-                string value = "[c:bR]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "YARRRR, I WILL ENJOY THE KABOOM OF " + key, "АРРР, Я НАСЛАЖУСЬ ВЗРЫВОМ " + value, Language.Russian);
-            }
+            undeadCards.Add("YARRRR, I WILL ENJOY THE KABOOM OF [c:bR]{name}[c:]", "АРРР, Я НАСЛАЖУСЬ ВЗРЫВОМ [c:bR]{name}[c:]");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "BOIL ME ORANGES, THERES A-WAVES COMIN!", "ТЫСЯЧА ВАРЁНЫХ АПЕЛЬСИНОВ, ВОЛНЫ ИДУТ!", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THESE WAVES WILL PUSH YE CARD OFF THE BOARD, BACK TO YER HAND!", "ЭТИ ВОЛНЫ СМОЮТ ТВОИ КАРТЫ С ДОСКИ ОБРАТНО В РУКУ!", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THIS PIRATE CANNOT BE TAKEN BACK UP BY THE WAVES! BUT EVEN THE ZESTIEST OF PIRATES WILL BE SHAKEN UP!", "ЭТОГО ПИРАТА ВОЛНАМ НЕ УНЕСТИ ОБРАТНО! НО ДАЖЕ САМОГО ЛИХОГО ПИРАТА КАК СЛЕДУЕТ ВСТРЯХНЁТ!", Language.Russian);
@@ -1442,12 +1430,7 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "PLEASE, WON'T YOU SPARE SOME BONES FOR A POOR GHOUL LIKE ME?", "ПРОШУ, НЕУЖЕЛИ НЕ НАЙДЁТСЯ ПАРЫ КОСТЕЙ ДЛЯ БЕДНОГО УПЫРЯ ВРОДЕ МЕНЯ?", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "OH, HOW SAD. YOUR HAMMER COULD NOT BREAK THE ICE, AND SHATTERED", "О, КАК ПЕЧАЛЬНО. ТВОЙ МОЛОТОК НЕ СМОГ РАЗБИТЬ ЛЁД И РАСКОЛОЛСЯ САМ.", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THE FRAIL THING WILL SHATTER AFTER EXCESSIVE USE. THREE STRIKES, AND IT'S OUT, FOR THIS BATTLE AT LEAST.", "ЭТА ХРУПКАЯ ШТУКА РАЗОБЬЁТСЯ ОТ ЧРЕЗМЕРНОГО ИСПОЛЬЗОВАНИЯ. ТРИ УДАРА — И КОНЕЦ, ПО КРАЙНЕЙ МЕРЕ В ЭТОЙ БИТВЕ.", Language.Russian);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:lGr]" + kvp.Key + "[c:]";
-                string value = "[c:lGr]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Oh... it will be rather difficult to haunt " + key + " with their abilities at max capacity.", "Ох... будет довольно трудно вселиться в существо " + value + ", пока его способности на пределе.", Language.Russian);
-            }
+            undeadCards.Add("Oh... it will be rather difficult to haunt [c:lGr]{name}[c:] with their abilities at max capacity.", "Ох... будет довольно трудно вселиться в существо [c:lGr]{name}[c:], пока его способности на пределе.");
             foreach (var value in Cards.Values)
             {
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "OH DEAR! LOOKS LIKE YOU HAVE HOOKED SOMETHING OUT OF " + value + "!", "О БОЖЕ! ПОХОЖЕ, ТЫ ЧТО-ТО ВЫЛОВИЛ ИЗ " + value + "!", Language.Russian);
@@ -2397,10 +2380,9 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your olden sigils shant be of any use in this battle.", "Твои прежние символы не принесут пользы в этой битве.", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "As the smoke of combat clears, the mysterious runes reveal themselves to you.", "Когда дым битвы рассеивается, таинственные руны открываются тебе.", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Ah, but this one does not interest the runes.", "Ах, но эта карта рунам не интересна.", Language.Russian);
-            foreach (var kvp in Cards)
-            {
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The pact takes its effect on your " + kvp.Key + "..", "Договор действует на карту " + kvp.Value + "...", Language.Russian);
-            }
+            var spellCards = MultilingualTranslationRuntime.CreateStaticText();
+            foreach (var card in Cards) spellCards.AddName(card.Key, card.Value);
+            spellCards.Add("The pact takes its effect on your {name}..", "Договор действует на карту {name}...");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The sigil, replaced, for better or for worse.", "Символ заменён — к лучшему или к худшему.", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:g3]Hmm..?[c:] [c:g1]Another[c:] [c:g3]student[c:] [c:g1]here?[c:]", "[c:g3]Хм...?[c:] [c:g1]Ещё[c:] [c:g3]ученик[c:] [c:g1]здесь?[c:]", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:g3]Have[c:] [c:g1]you[c:] [c:g3]come[c:] [c:g1]to[c:] [c:g3]assist[c:] [c:g1]my[c:] [c:g3]studies?[c:]", "[c:g3]Ты[c:] [c:g1]пришёл[c:] [c:g3]сюда,[c:] [c:g1]чтобы[c:] [c:g3]помочь[c:] [c:g1]моим[c:] [c:g3]исследованиям?[c:]", Language.Russian);
@@ -2626,6 +2608,7 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The choice is yours.", "Выбор за тобой.", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:g1]Ethereal Sigils[c:] hover around the grounds.", "[c:g1]Эфирные символы[c:] парят над землями.", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You may use them to predict a possible outcome..", "По ним можно предугадать возможный исход...", Language.Russian);
+            var enchantments = MultilingualTranslationRuntime.CreateStaticText();
             foreach (var value in Cards.Values)
             {
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " has been burdened with Glass Cannon!", "Твоя карта " + value + " получила проклятие «Стеклянная пушка»!", Language.Russian);
@@ -2633,11 +2616,12 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " has been blessed!", "Твоя карта " + value + " получила благословение!", Language.Russian);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " has been burdened!", "Твоя карта " + value + " получила проклятие!", Language.Russian);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " is now free.. But more unstable..", "Твоя карта " + value + " теперь бесплатна... Но стала менее стабильной...", Language.Russian);
-                foreach (var kvp in Abilities)
-                {
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your" + value + " has been blessed with " + kvp.Key + "!", "Твоя карта " + value + " получила благословение «" + kvp.Value + "»!", Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your" + value + " has been burdened with " + kvp.Key + "!", "Твоя карта " + value + " получила проклятие «" + kvp.Value + "»!", Language.Russian);
-                }
+                enchantments.AddName(value, value);
+            }
+            foreach (var kvp in Abilities)
+            {
+                enchantments.Add("Your{name} has been blessed with " + kvp.Key + "!", "Твоя карта {name} получила благословение «" + kvp.Value + "»!");
+                enchantments.Add("Your{name} has been burdened with " + kvp.Key + "!", "Твоя карта {name} получила проклятие «" + kvp.Value + "»!");
             }
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The [c:g1]Sacrifical Grounds[c:] stand before you.\nLegends tell of cards growing exponentially in power here, under the right circumstances..", "Перед тобой [c:g1]Жертвенные земли[c:].\nЛегенды гласят, что при подходящих обстоятельствах сила карт здесь растёт в геометрической прогрессии...", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, ".. However, it appears that you don't have anything to offer to the enchanted grounds..", "... Однако, похоже, тебе нечего предложить зачарованным землям...", Language.Russian);
@@ -2673,12 +2657,9 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Now your spell will last forever..", "Теперь твоё заклинание будет вечным...", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "So, you truly wish to release that tyrant..", "Значит, ты и впрямь хочешь освободить того тирана...", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "I hope you understand the type of power you are dealing with..", "Надеюсь, ты понимаешь, с какой силой имеешь дело...", Language.Russian);
-            foreach (var kvp in Cards)
+            foreach (var kvp2 in Abilities)
             {
-                foreach (var kvp2 in Abilities)
-                {
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + kvp.Key + " is now free of its " + kvp2.Key + "...", "Твоя карта " + kvp.Value + " избавилась от «" + kvp2.Value + "»...", Language.Russian);
-                }
+                spellCards.Add("Your {name} is now free of its " + kvp2.Key + "...", "Твоя карта {name} избавилась от «" + kvp2.Value + "»...");
             }
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Hmm.. The essence of that sigil does not resonate with your card..", "Хм... Сущность этого символа не созвучна твоей карте...", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "..It appears nothing was gained", "... Похоже, ничего не удалось получить", Language.Russian);
@@ -2773,22 +2754,19 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The released Master Magnus approaches.", "Освобождённый Верховный мастер Магнус приближается.", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Careful. That horrible master is here.", "Осторожно. Этот ужасный мастер здесь.", Language.Russian);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Master Magnus has arrived. Be cautious.", "Верховный мастер Магнус прибыл. Будь осторожен.", Language.Russian);
-            foreach (var kvp in Cards)
+            foreach (var card in Cards)
             {
-                var key = kvp.Key;
-                var value = kvp.Value;
-                foreach (var kv in CardsDescription[key])
+                foreach (var description in CardsDescription[card.Key])
                 {
-                    var descKey = kv.Key;
-                    var descValue = kv.Value;
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You glance at a " + key + ". " + descKey, "Ты бросаешь взгляд на карту " + value + ". " + descValue, Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "A " + key + " appears from within the portrait. " + descKey, "Из портрета появляется карта " + value + ". " + descValue, Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You gaze at a " + key + ". " + descKey, "Ты пристально смотришь на карту " + value + ". " + descValue, Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You glance at an " + key + ". " + descKey, "Ты бросаешь взгляд на карту " + value + ". " + descValue, Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "An " + key + " appears from within the portrait. " + descKey, "Из портрета появляется карта " + value + ". " + descValue, Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You gaze at an " + key + ". " + descKey, "Ты пристально смотришь на карту " + value + ". " + descValue, Language.Russian);
+                    spellCards.AddDescription(card.Key, card.Value, description.Key, description.Value);
                 }
             }
+            spellCards.Add("You glance at a {name}. {description}", "Ты бросаешь взгляд на карту {name}. {description}");
+            spellCards.Add("A {name} appears from within the portrait. {description}", "Из портрета появляется карта {name}. {description}");
+            spellCards.Add("You gaze at a {name}. {description}", "Ты пристально смотришь на карту {name}. {description}");
+            spellCards.Add("You glance at an {name}. {description}", "Ты бросаешь взгляд на карту {name}. {description}");
+            spellCards.Add("An {name} appears from within the portrait. {description}", "Из портрета появляется карта {name}. {description}");
+            spellCards.Add("You gaze at an {name}. {description}", "Ты пристально смотришь на карту {name}. {description}");
 
             // ShowThenClear
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Choose wisely.", "Выбирай мудро.", Language.Russian);
@@ -8805,6 +8783,7 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
             P03InKayceesModMod.RegisterCardPart("Practice", "Спарринг-партнёр");
             P03InKayceesModMod.RegisterCardPart("Stim", "Усиление");
 
+            var scoredCards = MultilingualTranslationRuntime.CreateStaticText();
             foreach (var value in P03InKayceesModMod.Cards)
             {
                 string name;
@@ -8823,12 +8802,13 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Beta " + value.Key, "Бета-" + value.Value, Language.Russian);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Lesser " + value.Key, "Малый " + value.Value, Language.Russian);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Elder " + value.Key, "Старейшина " + value.Value, Language.Russian);
-                for (int score = 0; score <= 100; score++)
-                {
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, value.Key + " " + score.ToString() + ".0", value.Value + " " + score.ToString() + ".0", Language.Russian);
-                }
+                scoredCards.AddName(value.Key, value.Value);
                 //string[] array = value.Key.Split(new char[] { ' ', '-' });
                 //Debug.Log(((array.Length > 1) ? (array[0].ToLowerInvariant().Contains("gem") ? array[1] : array[0]) : (value.Key.Contains("bot") ? value.Key.Replace("bot", "") : value.Key)) + ", " + value.Key + ", " + value.Value);
+            }
+            for (int score = 0; score <= 100; score++)
+            {
+                scoredCards.Add("{name} " + score.ToString() + ".0", "{name} " + score.ToString() + ".0");
             }
 
             // DialogueEvent
@@ -9248,6 +9228,16 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
                 {"Sir ", "Сэр "},
                 {"Madame ", "Мадам "}
             };
+            var bountyText = MultilingualTranslationRuntime.CreateStaticText();
+            bountyText.Add("But this ain't the last of {name}!", "Но {name} ещё не покончил с тобой!");
+            bountyText.Add("{name}. Seeking revenge..", "{name}. Я пришёл за местью...");
+            bountyText.Add("The one who destroyed {name}... You won't get away with it again.", "Ты уничтожил {name}... На этот раз тебе не уйти.");
+            bountyText.Add("Didn't expect to see {name} again, did ya?", "Не ожидал снова увидеть {name}, верно?");
+            bountyText.Add("Unfortunately, {name} is back.", "К сожалению, {name} вернулся.");
+            bountyText.Add("They call me.. {name}.. You can't defeat ME!", "Меня зовут... {name}... ТЕБЕ меня не победить!");
+            bountyText.Add("Let's see you stop {name}.", "Посмотрим, как ты остановишь {name}.");
+            bountyText.Add("Just remember that {name} can not be defeated.", "Помни: {name} непобедим.");
+            bountyText.Add("{name} will be your executioner for the evening.", "Сегодня вечером {name} станет твоим палачом.");
             foreach (var n in bountyName)
             {
                 foreach (var s in bountySuffix)
@@ -9255,29 +9245,13 @@ namespace SimplifiedChineseLanguagePack.Languages.Russian
                     var name = n.Key + s.Key;
                     var namechinese = n.Value + s.Value;
                     SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name, namechinese, Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "But this ain't the last of " + name + "!", "Но " + namechinese + " ещё не покончил с тобой!", Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + ". Seeking revenge..", namechinese + ". Я пришёл за местью...", Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The one who destroyed " + name + "... You won't get away with it again.", "Ты уничтожил " + namechinese + "... На этот раз тебе не уйти.", Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Didn't expect to see " + name + " again, did ya?", "Не ожидал снова увидеть " + namechinese + ", верно?", Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Unfortunately, " + name + " is back.", "К сожалению, " + namechinese + " вернулся.", Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "They call me.. " + name + ".. You can't defeat ME!", "Меня зовут... " + namechinese + "... ТЕБЕ меня не победить!", Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Let's see you stop " + name + ".", "Посмотрим, как ты остановишь " + namechinese + ".", Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Just remember that " + name + " can not be defeated.", "Помни: " + namechinese + " непобедим.", Language.Russian);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + " will be your executioner for the evening.", "Сегодня вечером " + namechinese + " станет твоим палачом.", Language.Russian);
+                    bountyText.AddName(name, namechinese);
                     foreach (var p in bountyPrefix)
                     {
                         name = p.Key + name;
                         namechinese = p.Value + namechinese;
                         SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name, namechinese, Language.Russian);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "But this ain't the last of " + name + "!", "Но " + namechinese + " ещё не покончил с тобой!", Language.Russian);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + ". Seeking revenge..", namechinese + ". Я пришёл за местью...", Language.Russian);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The one who destroyed " + name + "... You won't get away with it again.", "Ты уничтожил " + namechinese + "... На этот раз тебе не уйти.", Language.Russian);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Didn't expect to see " + name + " again, did ya?", "Не ожидал снова увидеть " + namechinese + ", верно?", Language.Russian);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Unfortunately, " + name + " is back.", "К сожалению, " + namechinese + " вернулся.", Language.Russian);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "They call me.. " + name + ".. You can't defeat ME!", "Меня зовут... " + namechinese + "... ТЕБЕ меня не победить!", Language.Russian);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Let's see you stop " + name + ".", "Посмотрим, как ты остановишь " + namechinese + ".", Language.Russian);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Just remember that " + name + " can not be defeated.", "Помни: " + namechinese + " непобедим.", Language.Russian);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + " will be your executioner for the evening.", "Сегодня вечером " + namechinese + " станет твоим палачом.", Language.Russian);
+                        bountyText.AddName(name, namechinese);
                     }
                 }
             }

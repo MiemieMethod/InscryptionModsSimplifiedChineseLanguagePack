@@ -163,94 +163,96 @@ namespace SimplifiedChineseLanguagePack.Languages.French
             }
 
             // Mod callers use different card-name getters at different stages.
-            Dictionary<GemType, string> stageGemTypesEn = new Dictionary<GemType, string>
+            var text = source == null ? MultilingualTranslationRuntime.PostText : null;
+            if (text != null)
             {
-                { GemType.Orange, "orange" },
-                { GemType.Blue, "bleue" },
-                { GemType.Green, "Vert" },
-            };
-            Dictionary<GemType, string> stageGemTypes = new Dictionary<GemType, string>
-            {
-                { GemType.Orange, "orange" },
-                { GemType.Blue, "bleu" },
-                { GemType.Green, "vert" },
-            };
+                Dictionary<GemType, string> stageGemTypesEn = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "orange" },
+                    { GemType.Blue, "bleue" },
+                    { GemType.Green, "Vert" },
+                };
+                Dictionary<GemType, string> stageGemTypes = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "orange" },
+                    { GemType.Blue, "bleu" },
+                    { GemType.Green, "vert" },
+                };
+                text.Localized.Add("TORN FROM ITS ETERNAL RESPITE WITH A RELUCTANT GROAN, THE [c:R]{name}[c:] SHAMBLES BACK TO ITS RIGHTFUL PLACE AMONG YOUR HORDE.", "ARRACHÉ À SON REPOS ÉTERNEL DANS UN GÉMISSEMENT RÉTICENT, [c:R]{name}[c:] REGAGNE EN TITUBANT SA PLACE AU SEIN DE VOTRE HORDE.");
+                text.Localized.Add("THE BITTER CHILL MIGHT HURT, BUT IT WON'T SLOW DOWN {name}!", "LE FROID MORDANT PEUT BLESSER, MAIS IL NE RALENTIRA PAS {name} !");
+                text.Localized.Add("YOU EVER SO CAREFULLY PULL THE [c:bR]{name}[c:] AWAY FROM THE ELECTRICITY AND LEAVE.", "AVEC UNE EXTRÊME PRUDENCE, VOUS ÉCARTEZ [c:bR]{name}[c:] DU COURANT ET VOUS PARTEZ.");
+                text.English.Add("Oh dear, you've made [c:R]{name}[c:] quite angry.", "Oh là là, vous avez vraiment mis [c:R]{name}[c:] en colère.");
+                text.Raw.Add("[c:B]{name}[c:] MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", "[c:B]{name}[c:] AURA DU MAL À PLONGER SI LA CARTE EST COMPLÈTEMENT GELÉE !");
+                text.Raw.Add("[c:B]{name}[c:] CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", "[c:B]{name}[c:] NE PEUT RIEN POSSÉDER SANS POUVOIR BOUGER !");
+                text.Raw.Add("[c:B]{name}[c:] WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", "[c:B]{name}[c:] AURA DU MAL À HAPPER QUOI QUE CE SOIT EN ÉTANT COMPLÈTEMENT GELÉE !");
+                text.Raw.Add("[c:B]{name}[c:] FINALLY! TO GET RID OF THAT FOUL SMELL!", "[c:B]{name}[c:] ENFIN ! DÉBARRASSONS-NOUS DE CETTE ODEUR INFECTE !");
+                text.Raw.Add("YARRRR, I WILL ENJOY THE KABOOM OF [c:bR]{name}[c:]", "ARRR, JE VAIS ME RÉGALER DE L'EXPLOSION DE [c:bR]{name}[c:]");
+                text.English.Add("Oh... it will be rather difficult to haunt [c:lGr]{name}[c:] with their abilities at max capacity.", "Oh... il sera plutôt difficile de hanter [c:lGr]{name}[c:] avec ses capacités au maximum.");
+                text.Localized.Add("OH DEAR! LOOKS LIKE YOU HAVE HOOKED SOMETHING OUT OF {name}!", "OH LÀ LÀ ! ON DIRAIT QUE VOUS AVEZ PÊCHÉ QUELQUE CHOSE DANS {name} !");
+                text.Localized.Add("The Bonelord has been generous.\n[c:bR]{name}[c:] bone cost has decreased!", "Le roi des os a été généreux.\nLe coût en os de [c:bR]{name}[c:] a diminué !");
+                text.Localized.Add("The Bonelord has been generous.\n[c:bR]{name}[c:] base health has increased!", "Le roi des os a été généreux.\nLa santé de base de [c:bR]{name}[c:] a augmenté !");
+                text.Localized.Add("Oh dear, it looks like [c:bR]{name}[c:] bone cost has decreased!", "Oh là là, le coût en os de [c:bR]{name}[c:] semble avoir diminué !");
+                text.Localized.Add("The Bonelord has been generous.\n[c:bR]{name}[c:] bone cost has decreased greatly!", "Le roi des os a été généreux.\nLe coût en os de [c:bR]{name}[c:] a fortement diminué !");
+                text.Localized.Add("The Bonelord has been very generous.\n[c:bR]{name}[c:] base health has increased greatly!", "Le roi des os a été très généreux.\nLa santé de base de [c:bR]{name}[c:] a fortement augmenté !");
+                text.Localized.Add("The Bonelord has been very generous.\n[c:bR]{name}[c:] base attack has increased!", "Le roi des os a été très généreux.\nL'attaque de base de [c:bR]{name}[c:] a augmenté !");
+                text.Raw.Add("The pact takes its effect on your {name}..", "Le pacte prend effet sur votre carte {name}...");
+                text.Localized.Add("Your{name} sits on the enchanted grounds...\nYou could either leave it there, to enchant it..", "Votre carte {name} se trouve sur le terrain enchanté...\nVous pouvez l'y laisser pour l'enchanter...");
+                text.Localized.Add("Your {name} has been burdened with Glass Cannon!", "Votre carte {name} a reçu la malédiction Canon de verre !");
+                text.Localized.Add("Your {name} has been burdened with Tank!", "Votre carte {name} a reçu la malédiction Tank !");
+                text.Localized.Add("Your {name} has been blessed!", "Votre carte {name} a été bénie !");
+                text.Localized.Add("Your {name} has been burdened!", "Votre carte {name} a été maudite !");
+                text.Localized.Add("Your {name} is now free.. But more unstable..", "Votre carte {name} est désormais gratuite... mais plus instable...");
+                text.Localized.Add("Your {name} wields no mana.", "Votre carte {name} ne possède pas de mana.");
+                text.Localized.Add("The {name} has no mana.", "La carte {name} ne possède pas de mana.");
+                text.Raw.Add("You glance at a {name}. {description}", "Vous jetez un coup d'œil à la carte {name}. {description}");
+                text.Raw.Add("A {name} appears from within the portrait. {description}", "La carte {name} apparaît dans le portrait. {description}");
+                text.Raw.Add("You gaze at a {name}. {description}", "Vous contemplez la carte {name}. {description}");
+                text.Raw.Add("You glance at an {name}. {description}", "Vous jetez un coup d'œil à la carte {name}. {description}");
+                text.Raw.Add("An {name} appears from within the portrait. {description}", "La carte {name} apparaît dans le portrait. {description}");
+                text.Raw.Add("You gaze at an {name}. {description}", "Vous contemplez la carte {name}. {description}");
+                foreach (var gemType in stageGemTypes.Keys)
+                {
+                    text.Localized.Add("You'll need two " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems to play your {name}.", "Il vous faut deux gemmes de couleur " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color> pour jouer votre carte {name}.");
+                }
+                foreach (var gemType in stageGemTypes.Keys)
+                {
+                    text.Localized.Add("You don't have enough " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems on the board to play that {name}.", "Il n'y a pas assez de gemmes de couleur " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color> sur le plateau pour jouer {name}.");
+                }
+            }
 
             foreach (var value in cards)
             {
                 if (!value.HasDisplayedNameEnglish) continue;
-                string localizedDescription = Localize(value.Description);
-                Translate(GUID, null, "TORN FROM ITS ETERNAL RESPITE WITH A RELUCTANT GROAN, THE " + ("[c:R]" + value.DisplayedNameLocalized + "[c:]") + " SHAMBLES BACK TO ITS RIGHTFUL PLACE AMONG YOUR HORDE.", "ARRACHÉ À SON REPOS ÉTERNEL DANS UN GÉMISSEMENT RÉTICENT, " + ("[c:R]" + value.DisplayedNameLocalized + "[c:]") + " REGAGNE EN TITUBANT SA PLACE AU SEIN DE VOTRE HORDE.", Language.French);
-                Translate(GUID, null, "THE BITTER CHILL MIGHT HURT, BUT IT WON'T SLOW DOWN " + value.DisplayedNameLocalized + "!", "LE FROID MORDANT PEUT BLESSER, MAIS IL NE RALENTIRA PAS " + value.DisplayedNameLocalized + " !", Language.French);
-                Translate(GUID, null, "YOU EVER SO CAREFULLY PULL THE " + ("[c:bR]" + value.DisplayedNameLocalized + "[c:]") + " AWAY FROM THE ELECTRICITY AND LEAVE.", "AVEC UNE EXTRÊME PRUDENCE, VOUS ÉCARTEZ " + ("[c:bR]" + value.DisplayedNameLocalized + "[c:]") + " DU COURANT ET VOUS PARTEZ.", Language.French);
-                Translate(GUID, null, "Oh dear, you've made " + ("[c:R]" + value.DisplayedNameEnglish + "[c:]") + " quite angry.", "Oh là là, vous avez vraiment mis " + ("[c:R]" + value.DisplayedNameLocalized + "[c:]") + " en colère.", Language.French);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + " AURA DU MAL À PLONGER SI LA CARTE EST COMPLÈTEMENT GELÉE !", Language.French);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + " NE PEUT RIEN POSSÉDER SANS POUVOIR BOUGER !", Language.French);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + " AURA DU MAL À HAPPER QUOI QUE CE SOIT EN ÉTANT COMPLÈTEMENT GELÉE !", Language.French);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " FINALLY! TO GET RID OF THAT FOUL SMELL!", ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + " ENFIN ! DÉBARRASSONS-NOUS DE CETTE ODEUR INFECTE !", Language.French);
-                Translate(GUID, null, "YARRRR, I WILL ENJOY THE KABOOM OF " + ("[c:bR]" + value.DisplayedName + "[c:]"), "ARRR, JE VAIS ME RÉGALER DE L'EXPLOSION DE " + ("[c:bR]" + value.DisplayedNameLocalized + "[c:]"), Language.French);
-                Translate(GUID, null, "Oh... it will be rather difficult to haunt " + ("[c:lGr]" + value.DisplayedNameEnglish + "[c:]") + " with their abilities at max capacity.", "Oh... il sera plutôt difficile de hanter " + ("[c:lGr]" + value.DisplayedNameLocalized + "[c:]") + " avec ses capacités au maximum.", Language.French);
-                Translate(GUID, null, "OH DEAR! LOOKS LIKE YOU HAVE HOOKED SOMETHING OUT OF " + value.DisplayedNameLocalized + "!", "OH LÀ LÀ ! ON DIRAIT QUE VOUS AVEZ PÊCHÉ QUELQUE CHOSE DANS " + value.DisplayedNameLocalized + " !", Language.French);
-                Translate(GUID, null, "The Bonelord has been generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] bone cost has decreased!", "Le roi des os a été généreux.\nLe coût en os de [c:bR]" + value.DisplayedNameLocalized + "[c:] a diminué !", Language.French);
-                Translate(GUID, null, "The Bonelord has been generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] base health has increased!", "Le roi des os a été généreux.\nLa santé de base de [c:bR]" + value.DisplayedNameLocalized + "[c:] a augmenté !", Language.French);
-                Translate(GUID, null, "Oh dear, it looks like [c:bR]" + value.DisplayedNameLocalized + "[c:] bone cost has decreased!", "Oh là là, le coût en os de [c:bR]" + value.DisplayedNameLocalized + "[c:] semble avoir diminué !", Language.French);
-                Translate(GUID, null, "The Bonelord has been generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] bone cost has decreased greatly!", "Le roi des os a été généreux.\nLe coût en os de [c:bR]" + value.DisplayedNameLocalized + "[c:] a fortement diminué !", Language.French);
-                Translate(GUID, null, "The Bonelord has been very generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] base health has increased greatly!", "Le roi des os a été très généreux.\nLa santé de base de [c:bR]" + value.DisplayedNameLocalized + "[c:] a fortement augmenté !", Language.French);
-                Translate(GUID, null, "The Bonelord has been very generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] base attack has increased!", "Le roi des os a été très généreux.\nL'attaque de base de [c:bR]" + value.DisplayedNameLocalized + "[c:] a augmenté !", Language.French);
-                Translate(GUID, null, "The pact takes its effect on your " + value.DisplayedName + "..", "Le pacte prend effet sur votre carte " + value.DisplayedNameLocalized + "...", Language.French);
-                Translate(GUID, null, "Your" + value.DisplayedNameLocalized + " sits on the enchanted grounds...\nYou could either leave it there, to enchant it..", "Votre carte " + value.DisplayedNameLocalized + " se trouve sur le terrain enchanté...\nVous pouvez l'y laisser pour l'enchanter...", Language.French);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been burdened with Glass Cannon!", "Votre carte " + value.DisplayedNameLocalized + " a reçu la malédiction Canon de verre !", Language.French);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been burdened with Tank!", "Votre carte " + value.DisplayedNameLocalized + " a reçu la malédiction Tank !", Language.French);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been blessed!", "Votre carte " + value.DisplayedNameLocalized + " a été bénie !", Language.French);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been burdened!", "Votre carte " + value.DisplayedNameLocalized + " a été maudite !", Language.French);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " is now free.. But more unstable..", "Votre carte " + value.DisplayedNameLocalized + " est désormais gratuite... mais plus instable...", Language.French);
                 Translate(GUID, null, "Your" + value.DisplayedNameLocalized + " has been blessed with {0}!", "Votre carte " + value.DisplayedNameLocalized + " a reçu la bénédiction {0} !", Language.French);
                 Translate(GUID, null, "Your" + value.DisplayedNameLocalized + " has been burdened with {0}!", "Votre carte " + value.DisplayedNameLocalized + " a reçu la malédiction {0} !", Language.French);
                 Translate(GUID, null, "Your " + value.DisplayedName + " is now free of its {0}...", "Votre carte " + value.DisplayedNameLocalized + " est désormais libérée de {0}...", Language.French);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " wields no mana.", "Votre carte " + value.DisplayedNameLocalized + " ne possède pas de mana.", Language.French);
-                Translate(GUID, null, "The " + value.DisplayedNameLocalized + " has no mana.", "La carte " + value.DisplayedNameLocalized + " ne possède pas de mana.", Language.French);
-                Translate(GUID, null, "You glance at a " + value.DisplayedName + ". " + value.Description, "Vous jetez un coup d'œil à la carte " + value.DisplayedNameLocalized + ". " + localizedDescription, Language.French);
-                Translate(GUID, null, "A " + value.DisplayedName + " appears from within the portrait. " + value.Description, "La carte " + value.DisplayedNameLocalized + " apparaît dans le portrait. " + localizedDescription, Language.French);
-                Translate(GUID, null, "You gaze at a " + value.DisplayedName + ". " + value.Description, "Vous contemplez la carte " + value.DisplayedNameLocalized + ". " + localizedDescription, Language.French);
-                Translate(GUID, null, "You glance at an " + value.DisplayedName + ". " + value.Description, "Vous jetez un coup d'œil à la carte " + value.DisplayedNameLocalized + ". " + localizedDescription, Language.French);
-                Translate(GUID, null, "An " + value.DisplayedName + " appears from within the portrait. " + value.Description, "La carte " + value.DisplayedNameLocalized + " apparaît dans le portrait. " + localizedDescription, Language.French);
-                Translate(GUID, null, "You gaze at an " + value.DisplayedName + ". " + value.Description, "Vous contemplez la carte " + value.DisplayedNameLocalized + ". " + localizedDescription, Language.French);
-                foreach (var gemType in stageGemTypes.Keys)
-                {
-                    Translate(GUID, null, "You'll need two " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems to play your " + value.DisplayedNameLocalized + ".", "Il vous faut deux gemmes de couleur " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color> pour jouer votre carte " + value.DisplayedNameLocalized + ".", Language.French);
-                }
-                foreach (var gemType in stageGemTypes.Keys)
-                {
-                    Translate(GUID, null, "You don't have enough " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems on the board to play that " + value.DisplayedNameLocalized + ".", "Il n'y a pas assez de gemmes de couleur " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color> sur le plateau pour jouer " + value.DisplayedNameLocalized + ".", Language.French);
-                }
             }
 
             // NevernamedsSigilarium
             if (source == null) Debug.Log("Post Register Translations for NevernamedsSigilarium");
-            Dictionary<GemType, string> gemTypesEn = new Dictionary<GemType, string>
+            if (text != null)
             {
-                { GemType.Orange, "orange" },
-                { GemType.Blue, "bleue" },
-                { GemType.Green, "Vert" },
-            };
-            Dictionary<GemType, string> gemTypes = new Dictionary<GemType, string>
-            {
-                { GemType.Orange, "orange" },
-                { GemType.Blue, "bleu" },
-                { GemType.Green, "vert" },
-            };
-            foreach (var value in cards)
-            {
-                if (!value.HasDisplayedNameEnglish) continue;
+                Dictionary<GemType, string> gemTypesEn = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "orange" },
+                    { GemType.Blue, "bleue" },
+                    { GemType.Green, "Vert" },
+                };
+                Dictionary<GemType, string> gemTypes = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "orange" },
+                    { GemType.Blue, "bleu" },
+                    { GemType.Green, "vert" },
+                };
                 foreach (var gemType in gemTypes.Keys)
                 {
-                    Translate(GUID, null, "You need two " + HintsHandler.GetColorCodeForGem(gemType) + gemTypesEn[gemType] + " </color> gems to play that " + value.DisplayedNameLocalized, "Il faut deux gemmes de couleur " + HintsHandler.GetColorCodeForGem(gemType) + gemTypes[gemType] + "</color> pour jouer " + value.DisplayedNameLocalized + ".", Language.French);
+                    text.Localized.Add("You need two " + HintsHandler.GetColorCodeForGem(gemType) + gemTypesEn[gemType] + " </color> gems to play that {name}", "Il faut deux gemmes de couleur " + HintsHandler.GetColorCodeForGem(gemType) + gemTypes[gemType] + "</color> pour jouer {name}.");
                 }
-                Translate(GUID, null, "Your [c:bR]" + value.DisplayedName + "[c:] seems empowered by your sacrifice.", "Votre carte [c:bR]" + value.DisplayedNameLocalized + "[c:] semble renforcée par votre sacrifice.", Language.French);
-                Translate(GUID, null, "Your " + value.DisplayedName + " was empowered!", "Votre carte " + value.DisplayedNameLocalized + " a été renforcée !", Language.French);
-                Translate(GUID, null, "Your [c:bR]" + value.DisplayedName + "[c:] seems bolstered by your sacrifice.", "Votre carte [c:bR]" + value.DisplayedNameLocalized + "[c:] semble consolidée par votre sacrifice.", Language.French);
-                Translate(GUID, null, "Your " + value.DisplayedName + " was bolstered!", "Votre carte " + value.DisplayedNameLocalized + " a été consolidée !", Language.French);
-                Translate(GUID, null, "You don't have enough gems to play that " + value.DisplayedNameLocalized + "!", "Vous n'avez pas assez de gemmes pour jouer " + value.DisplayedNameLocalized + " !", Language.French);
+                text.Raw.Add("Your [c:bR]{name}[c:] seems empowered by your sacrifice.", "Votre carte [c:bR]{name}[c:] semble renforcée par votre sacrifice.");
+                text.Raw.Add("Your {name} was empowered!", "Votre carte {name} a été renforcée !");
+                text.Raw.Add("Your [c:bR]{name}[c:] seems bolstered by your sacrifice.", "Votre carte [c:bR]{name}[c:] semble consolidée par votre sacrifice.");
+                text.Raw.Add("Your {name} was bolstered!", "Votre carte {name} a été consolidée !");
+                text.Localized.Add("You don't have enough gems to play that {name}!", "Vous n'avez pas assez de gemmes pour jouer {name} !");
             }
 
             // P03InKCM
@@ -363,18 +365,17 @@ namespace SimplifiedChineseLanguagePack.Languages.French
 
             // LifeCostAPI
             if (source == null) Debug.Log("Post Register Translations for LifeCostAPI");
-            foreach (var value in cards)
+            if (text != null)
             {
-                if (!value.HasDisplayedNameEnglish) continue;
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your [c:bG]Scales[c:] are too tipped to play [c:bG]" + value.DisplayedNameLocalized + "[c:].", "Votre [c:bG]balance[c:] est trop inclinée pour jouer [c:bG]" + value.DisplayedNameLocalized + "[c:].", Language.French);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:bG]" + value.DisplayedNameLocalized + "[c:] requires you to pay in life, in which you can not fullfill without killing yourself.", "Jouer [c:bG]" + value.DisplayedNameLocalized + "[c:] coûte de la vie ; vous ne pouvez pas payer sans mourir.", Language.French);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You would kill yourself if you played [c:bG]" + value.DisplayedNameLocalized + "[c:]. Your [c:bG]Scales[c:] are too tipped", "Jouer [c:bG]" + value.DisplayedNameLocalized + "[c:] vous tuerait. Votre [c:bG]balance[c:] est trop inclinée.", Language.French);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your [c:bG]Scales[c:] are too tipped and you lack the [c:gray]Foils[c:] to play " + value.DisplayedNameLocalized + ".", "Votre [c:bG]balance[c:] est trop inclinée et vous manquez de [c:gray]cartes Premium[c:] pour jouer " + value.DisplayedNameLocalized + ".", Language.French);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You lack the foils to play that [c:gray]" + value.DisplayedNameLocalized + "[c:].", "Vous n'avez pas assez de cartes Premium pour jouer [c:gray]" + value.DisplayedNameLocalized + "[c:].", Language.French);
+                text.Localized.Add("Your [c:bG]Scales[c:] are too tipped to play [c:bG]{name}[c:].", "Votre [c:bG]balance[c:] est trop inclinée pour jouer [c:bG]{name}[c:].");
+                text.Localized.Add("[c:bG]{name}[c:] requires you to pay in life, in which you can not fullfill without killing yourself.", "Jouer [c:bG]{name}[c:] coûte de la vie ; vous ne pouvez pas payer sans mourir.");
+                text.Localized.Add("You would kill yourself if you played [c:bG]{name}[c:]. Your [c:bG]Scales[c:] are too tipped", "Jouer [c:bG]{name}[c:] vous tuerait. Votre [c:bG]balance[c:] est trop inclinée.");
+                text.Localized.Add("Your [c:bG]Scales[c:] are too tipped and you lack the [c:gray]Foils[c:] to play {name}.", "Votre [c:bG]balance[c:] est trop inclinée et vous manquez de [c:gray]cartes Premium[c:] pour jouer {name}.");
+                text.Localized.Add("You lack the foils to play that [c:gray]{name}[c:].", "Vous n'avez pas assez de cartes Premium pour jouer [c:gray]{name}[c:].");
                 for (int count = 0; count <= 20; count++)
                 {
-                    Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:gray]" + value.DisplayedNameLocalized + "[c:] requires you pay it's cost in [c:gray]foils[c:], that which you have [c:gray]" + count.ToString() + "[c:].", "[c:gray]" + value.DisplayedNameLocalized + "[c:] coûte des [c:gray]cartes Premium[c:] ; vous en avez [c:gray]" + count.ToString() + "[c:].", Language.French);
-                    Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "That [c:gray]" + value.DisplayedNameLocalized + "[c:] has the cost of [c:gray]" + count.ToString() + "[c:] foils, which you do not have.", "[c:gray]" + value.DisplayedNameLocalized + "[c:] coûte [c:gray]" + count.ToString() + "[c:] " + (count == 1 ? "carte Premium" : "cartes Premium") + ", et vous n'en avez pas assez.", Language.French);
+                    text.Localized.Add("[c:gray]{name}[c:] requires you pay it's cost in [c:gray]foils[c:], that which you have [c:gray]" + count.ToString() + "[c:].", "[c:gray]{name}[c:] coûte des [c:gray]cartes Premium[c:] ; vous en avez [c:gray]" + count.ToString() + "[c:].");
+                    text.Localized.Add("That [c:gray]{name}[c:] has the cost of [c:gray]" + count.ToString() + "[c:] foils, which you do not have.", "[c:gray]{name}[c:] coûte [c:gray]" + count.ToString() + "[c:] " + (count == 1 ? "carte Premium" : "cartes Premium") + ", et vous n'en avez pas assez.");
                 }
             }
 
@@ -1257,12 +1258,9 @@ namespace SimplifiedChineseLanguagePack.Languages.French
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Was the ol' slot machine not enough for you?", "La vieille machine à sous ne te suffisait pas ?", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "I guess we shall bring in some more heavy hitters so to say...", "Je suppose qu'il faut faire venir de plus gros bras, si j'ose dire...", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Lets get those powerhouses out of the way first!", "Écartons d'abord ces gros costauds !", Language.French);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:R]" + kvp.Key + "[c:]";
-                string value = "[c:R]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Oh dear, you've made " + key + " quite angry.", "Oh là là, vous avez vraiment mis " + value + " en colère.", Language.French);
-            }
+            var undeadCards = MultilingualTranslationRuntime.CreateStaticText();
+            foreach (var card in Cards) undeadCards.AddName(card.Key, card.Value);
+            undeadCards.Add("Oh dear, you've made [c:R]{name}[c:] quite angry.", "Oh là là, vous avez vraiment mis [c:R]{name}[c:] en colère.");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "NO? A TERRIBLE FATE WILL AWAIT YOU", "NON ? UN DESTIN TERRIBLE T'ATTENDRA.", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "I FEEL WATCHED SOMEHOW", "J'AI L'ÉTRANGE IMPRESSION D'ÊTRE OBSERVÉE.", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "AN ANCIENT ENERGY DEMANDS YOUR SACRIFICE", "UNE ÉNERGIE ANCIENNE EXIGE TON SACRIFICE.", Language.French);
@@ -1414,25 +1412,15 @@ namespace SimplifiedChineseLanguagePack.Languages.French
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "YOUR WEAK SPIRITS SHALL NOT HAUNT ME NO MORE.", "TES FAIBLES ESPRITS NE VIENDRONT PLUS ME HANTER.", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "DEATH TOUCH WON'T HELP YOU HERE DEAR.\nI MADE THESE GIANTS SPECIAL, IMMUNE TO QUITE A FEW DIFFERENT TRICKS!", "LE TOUCHER DE LA MORT NE T'AIDERA PAS ICI, MON ENFANT.\nCES GÉANTS SONT SPÉCIAUX : JE LES AI RENDUS INSENSIBLES À BIEN DES TOURS !", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THE BONELORD CANNOT BE POSSESSED!", "LE ROI DES OS NE PEUT PAS ÊTRE POSSÉDÉ !", Language.French);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:B]" + kvp.Key + "[c:]";
-                string value = "[c:B]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", value + " AURA DU MAL À PLONGER SI LA CARTE EST COMPLÈTEMENT GELÉE !", Language.French);
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", value + " NE PEUT RIEN POSSÉDER SANS POUVOIR BOUGER !", Language.French);
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", value + " AURA DU MAL À HAPPER QUOI QUE CE SOIT EN ÉTANT COMPLÈTEMENT GELÉE !", Language.French);
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " FINALLY! TO GET RID OF THAT FOUL SMELL!", value + " ENFIN ! DÉBARRASSONS-NOUS DE CETTE ODEUR INFECTE !", Language.French);
-            }
+            undeadCards.Add("[c:B]{name}[c:] MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", "[c:B]{name}[c:] AURA DU MAL À PLONGER SI LA CARTE EST COMPLÈTEMENT GELÉE !");
+            undeadCards.Add("[c:B]{name}[c:] CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", "[c:B]{name}[c:] NE PEUT RIEN POSSÉDER SANS POUVOIR BOUGER !");
+            undeadCards.Add("[c:B]{name}[c:] WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", "[c:B]{name}[c:] AURA DU MAL À HAPPER QUOI QUE CE SOIT EN ÉTANT COMPLÈTEMENT GELÉE !");
+            undeadCards.Add("[c:B]{name}[c:] FINALLY! TO GET RID OF THAT FOUL SMELL!", "[c:B]{name}[c:] ENFIN ! DÉBARRASSONS-NOUS DE CETTE ODEUR INFECTE !");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "LETS [c:R]HEAT[c:] UP SOME CARDS!", "[c:R]RÉCHAUFFONS[c:] QUELQUES CARTES !", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Y-Your strikes are only making me [c:B]c-colder[c:]!", "T-Tes coups ne font que me donner plus [c:B]f-froid[c:] !", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "IT'S TIME FOR YOUR CARDS TO FREEZE! [c:B]CHILLED[c:] TO THE BONE!", "IL EST TEMPS DE GELER TES CARTES ! [c:B]GLACÉES[c:] JUSQU'AUX OS !", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "ALL THIS [c:bB]ICE[c:] IS TAKING UP TOO MUCH SPACE!", "TOUTE CETTE [c:bB]GLACE[c:] PREND TROP DE PLACE !", Language.French);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:bR]" + kvp.Key + "[c:]";
-                string value = "[c:bR]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "YARRRR, I WILL ENJOY THE KABOOM OF " + key, "ARRR, JE VAIS ME RÉGALER DE L'EXPLOSION DE " + value, Language.French);
-            }
+            undeadCards.Add("YARRRR, I WILL ENJOY THE KABOOM OF [c:bR]{name}[c:]", "ARRR, JE VAIS ME RÉGALER DE L'EXPLOSION DE [c:bR]{name}[c:]");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "BOIL ME ORANGES, THERES A-WAVES COMIN!", "PAR MES ORANGES BOUILLIES, LES VAGUES ARRIVENT !", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THESE WAVES WILL PUSH YE CARD OFF THE BOARD, BACK TO YER HAND!", "CES VAGUES VONT CHASSER TES CARTES DU PLATEAU POUR LES RENVOYER DANS TA MAIN !", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THIS PIRATE CANNOT BE TAKEN BACK UP BY THE WAVES! BUT EVEN THE ZESTIEST OF PIRATES WILL BE SHAKEN UP!", "CE PIRATE NE PEUT PAS ÊTRE EMPORTÉ PAR LES VAGUES ! MAIS MÊME LES PLUS CORIACES DES PIRATES SERONT SECOUÉS !", Language.French);
@@ -1442,12 +1430,7 @@ namespace SimplifiedChineseLanguagePack.Languages.French
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "PLEASE, WON'T YOU SPARE SOME BONES FOR A POOR GHOUL LIKE ME?", "JE T'EN PRIE, QUELQUES OS POUR UNE PAUVRE GOULE COMME MOI ?", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "OH, HOW SAD. YOUR HAMMER COULD NOT BREAK THE ICE, AND SHATTERED", "OH, QUEL DOMMAGE. TON MARTEAU N'A PAS PU BRISER LA GLACE ET S'EST FRACASSÉ.", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THE FRAIL THING WILL SHATTER AFTER EXCESSIVE USE. THREE STRIKES, AND IT'S OUT, FOR THIS BATTLE AT LEAST.", "CE FRÊLE OBJET SE BRISERA À FORCE D'ÊTRE UTILISÉ. TROIS COUPS ET IL EST HORS SERVICE, DU MOINS POUR CE COMBAT.", Language.French);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:lGr]" + kvp.Key + "[c:]";
-                string value = "[c:lGr]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Oh... it will be rather difficult to haunt " + key + " with their abilities at max capacity.", "Oh... il sera plutôt difficile de hanter " + value + " avec ses capacités au maximum.", Language.French);
-            }
+            undeadCards.Add("Oh... it will be rather difficult to haunt [c:lGr]{name}[c:] with their abilities at max capacity.", "Oh... il sera plutôt difficile de hanter [c:lGr]{name}[c:] avec ses capacités au maximum.");
             foreach (var value in Cards.Values)
             {
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "OH DEAR! LOOKS LIKE YOU HAVE HOOKED SOMETHING OUT OF " + value + "!", "OH LÀ LÀ ! ON DIRAIT QUE VOUS AVEZ PÊCHÉ QUELQUE CHOSE DANS " + value + " !", Language.French);
@@ -2397,10 +2380,9 @@ namespace SimplifiedChineseLanguagePack.Languages.French
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your olden sigils shant be of any use in this battle.", "Tes anciens emblèmes ne te seront d'aucune utilité dans ce combat.", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "As the smoke of combat clears, the mysterious runes reveal themselves to you.", "Alors que la fumée du combat se dissipe, les runes mystérieuses se révèlent à toi.", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Ah, but this one does not interest the runes.", "Ah, mais celle-ci n'intéresse pas les runes.", Language.French);
-            foreach (var kvp in Cards)
-            {
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The pact takes its effect on your " + kvp.Key + "..", "Le pacte prend effet sur votre carte " + kvp.Value + "...", Language.French);
-            }
+            var spellCards = MultilingualTranslationRuntime.CreateStaticText();
+            foreach (var card in Cards) spellCards.AddName(card.Key, card.Value);
+            spellCards.Add("The pact takes its effect on your {name}..", "Le pacte prend effet sur votre carte {name}...");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The sigil, replaced, for better or for worse.", "L'emblème a été remplacé, pour le meilleur ou pour le pire.", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:g3]Hmm..?[c:] [c:g1]Another[c:] [c:g3]student[c:] [c:g1]here?[c:]", "[c:g3]Hmm... ?[c:] [c:g1]Encore[c:] [c:g3]un élève[c:] [c:g1]ici ?[c:]", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:g3]Have[c:] [c:g1]you[c:] [c:g3]come[c:] [c:g1]to[c:] [c:g3]assist[c:] [c:g1]my[c:] [c:g3]studies?[c:]", "[c:g3]Est-ce[c:] [c:g1]que tu[c:] [c:g3]es venu[c:] [c:g1]pour[c:] [c:g3]m'aider[c:] [c:g1]dans mes[c:] [c:g3]études ?[c:]", Language.French);
@@ -2626,6 +2608,7 @@ namespace SimplifiedChineseLanguagePack.Languages.French
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The choice is yours.", "Le choix t'appartient.", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:g1]Ethereal Sigils[c:] hover around the grounds.", "Des [c:g1]emblèmes éthérés[c:] flottent autour des lieux.", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You may use them to predict a possible outcome..", "Tu peux t'en servir pour prévoir un résultat possible...", Language.French);
+            var enchantments = MultilingualTranslationRuntime.CreateStaticText();
             foreach (var value in Cards.Values)
             {
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " has been burdened with Glass Cannon!", "Votre carte " + value + " a reçu la malédiction Canon de verre !", Language.French);
@@ -2633,11 +2616,12 @@ namespace SimplifiedChineseLanguagePack.Languages.French
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " has been blessed!", "Votre carte " + value + " a été bénie !", Language.French);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " has been burdened!", "Votre carte " + value + " a été maudite !", Language.French);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " is now free.. But more unstable..", "Votre carte " + value + " est désormais gratuite... mais plus instable...", Language.French);
-                foreach (var kvp in Abilities)
-                {
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your" + value + " has been blessed with " + kvp.Key + "!", "Votre carte " + value + " a reçu la bénédiction " + kvp.Value + " !", Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your" + value + " has been burdened with " + kvp.Key + "!", "Votre carte " + value + " a reçu la malédiction " + kvp.Value + " !", Language.French);
-                }
+                enchantments.AddName(value, value);
+            }
+            foreach (var kvp in Abilities)
+            {
+                enchantments.Add("Your{name} has been blessed with " + kvp.Key + "!", "Votre carte {name} a reçu la bénédiction " + kvp.Value + " !");
+                enchantments.Add("Your{name} has been burdened with " + kvp.Key + "!", "Votre carte {name} a reçu la malédiction " + kvp.Value + " !");
             }
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The [c:g1]Sacrifical Grounds[c:] stand before you.\nLegends tell of cards growing exponentially in power here, under the right circumstances..", "Les [c:g1]Terres sacrificielles[c:] se dressent devant toi.\nLes légendes racontent que, dans les bonnes conditions, la puissance des cartes y croît de façon exponentielle...", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, ".. However, it appears that you don't have anything to offer to the enchanted grounds..", "... Cependant, tu n'as apparemment rien à offrir aux terres enchantées...", Language.French);
@@ -2673,12 +2657,9 @@ namespace SimplifiedChineseLanguagePack.Languages.French
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Now your spell will last forever..", "Désormais, ton sort durera éternellement...", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "So, you truly wish to release that tyrant..", "Ainsi, tu souhaites vraiment libérer ce tyran...", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "I hope you understand the type of power you are dealing with..", "J'espère que tu comprends à quelle puissance tu as affaire...", Language.French);
-            foreach (var kvp in Cards)
+            foreach (var kvp2 in Abilities)
             {
-                foreach (var kvp2 in Abilities)
-                {
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + kvp.Key + " is now free of its " + kvp2.Key + "...", "Votre carte " + kvp.Value + " est désormais libérée de " + kvp2.Value + "...", Language.French);
-                }
+                spellCards.Add("Your {name} is now free of its " + kvp2.Key + "...", "Votre carte {name} est désormais libérée de " + kvp2.Value + "...");
             }
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Hmm.. The essence of that sigil does not resonate with your card..", "Hmm... L'essence de cet emblème ne résonne pas avec ta carte...", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "..It appears nothing was gained", "... Il semble qu'elle n'ait rien gagné", Language.French);
@@ -2773,22 +2754,19 @@ namespace SimplifiedChineseLanguagePack.Languages.French
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The released Master Magnus approaches.", "Le Maître suprême libéré approche.", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Careful. That horrible master is here.", "Attention. Cet horrible maître est là.", Language.French);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Master Magnus has arrived. Be cautious.", "Le Maître suprême est arrivé. Sois prudent.", Language.French);
-            foreach (var kvp in Cards)
+            foreach (var card in Cards)
             {
-                var key = kvp.Key;
-                var value = kvp.Value;
-                foreach (var kv in CardsDescription[key])
+                foreach (var description in CardsDescription[card.Key])
                 {
-                    var descKey = kv.Key;
-                    var descValue = kv.Value;
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You glance at a " + key + ". " + descKey, "Vous jetez un coup d'œil à la carte " + value + ". " + descValue, Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "A " + key + " appears from within the portrait. " + descKey, "La carte " + value + " apparaît dans le portrait. " + descValue, Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You gaze at a " + key + ". " + descKey, "Vous contemplez la carte " + value + ". " + descValue, Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You glance at an " + key + ". " + descKey, "Vous jetez un coup d'œil à la carte " + value + ". " + descValue, Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "An " + key + " appears from within the portrait. " + descKey, "La carte " + value + " apparaît dans le portrait. " + descValue, Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You gaze at an " + key + ". " + descKey, "Vous contemplez la carte " + value + ". " + descValue, Language.French);
+                    spellCards.AddDescription(card.Key, card.Value, description.Key, description.Value);
                 }
             }
+            spellCards.Add("You glance at a {name}. {description}", "Vous jetez un coup d'œil à la carte {name}. {description}");
+            spellCards.Add("A {name} appears from within the portrait. {description}", "La carte {name} apparaît dans le portrait. {description}");
+            spellCards.Add("You gaze at a {name}. {description}", "Vous contemplez la carte {name}. {description}");
+            spellCards.Add("You glance at an {name}. {description}", "Vous jetez un coup d'œil à la carte {name}. {description}");
+            spellCards.Add("An {name} appears from within the portrait. {description}", "La carte {name} apparaît dans le portrait. {description}");
+            spellCards.Add("You gaze at an {name}. {description}", "Vous contemplez la carte {name}. {description}");
 
             // ShowThenClear
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Choose wisely.", "Choisis avec sagesse.", Language.French);
@@ -8805,6 +8783,7 @@ namespace SimplifiedChineseLanguagePack.Languages.French
             P03InKayceesModMod.RegisterCardPart("Practice", "D'entraînement");
             P03InKayceesModMod.RegisterCardPart("Stim", "Stimu");
 
+            var scoredCards = MultilingualTranslationRuntime.CreateStaticText();
             foreach (var value in P03InKayceesModMod.Cards)
             {
                 string name;
@@ -8823,12 +8802,13 @@ namespace SimplifiedChineseLanguagePack.Languages.French
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Beta " + value.Key, value.Value + " (bêta)", Language.French);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Lesser " + value.Key, value.Value + " (forme juvénile)", Language.French);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Elder " + value.Key, value.Value + " (forme ancestrale)", Language.French);
-                for (int score = 0; score <= 100; score++)
-                {
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, value.Key + " " + score.ToString() + ".0", value.Value + " " + score.ToString() + ".0", Language.French);
-                }
+                scoredCards.AddName(value.Key, value.Value);
                 //string[] array = value.Key.Split(new char[] { ' ', '-' });
                 //Debug.Log(((array.Length > 1) ? (array[0].ToLowerInvariant().Contains("gem") ? array[1] : array[0]) : (value.Key.Contains("bot") ? value.Key.Replace("bot", "") : value.Key)) + ", " + value.Key + ", " + value.Value);
+            }
+            for (int score = 0; score <= 100; score++)
+            {
+                scoredCards.Add("{name} " + score.ToString() + ".0", "{name} " + score.ToString() + ".0");
             }
 
             // DialogueEvent
@@ -9248,6 +9228,16 @@ namespace SimplifiedChineseLanguagePack.Languages.French
                 {"Sir ", "Sire "},
                 {"Madame ", "Madame "}
             };
+            var bountyText = MultilingualTranslationRuntime.CreateStaticText();
+            bountyText.Add("But this ain't the last of {name}!", "Mais tu n'en as pas fini avec {name} !");
+            bountyText.Add("{name}. Seeking revenge..", "{name}. En quête de vengeance...");
+            bountyText.Add("The one who destroyed {name}... You won't get away with it again.", "Toi qui as détruit {name}... Tu ne t'en tireras pas cette fois.");
+            bountyText.Add("Didn't expect to see {name} again, did ya?", "Tu ne pensais pas revoir {name}, n'est-ce pas ?");
+            bountyText.Add("Unfortunately, {name} is back.", "Malheureusement, voici de nouveau {name}.");
+            bountyText.Add("They call me.. {name}.. You can't defeat ME!", "On m'appelle... {name}... Tu ne peux pas ME vaincre !");
+            bountyText.Add("Let's see you stop {name}.", "Voyons si tu peux arrêter {name}.");
+            bountyText.Add("Just remember that {name} can not be defeated.", "Souviens-toi que {name} est invincible.");
+            bountyText.Add("{name} will be your executioner for the evening.", "{name} sera ton bourreau ce soir.");
             foreach (var n in bountyName)
             {
                 foreach (var s in bountySuffix)
@@ -9255,29 +9245,13 @@ namespace SimplifiedChineseLanguagePack.Languages.French
                     var name = n.Key + s.Key;
                     var namechinese = n.Value + s.Value;
                     SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name, namechinese, Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "But this ain't the last of " + name + "!", "Mais tu n'en as pas fini avec " + namechinese + " !", Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + ". Seeking revenge..", namechinese + ". En quête de vengeance...", Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The one who destroyed " + name + "... You won't get away with it again.", "Toi qui as détruit " + namechinese + "... Tu ne t'en tireras pas cette fois.", Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Didn't expect to see " + name + " again, did ya?", "Tu ne pensais pas revoir " + namechinese + ", n'est-ce pas ?", Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Unfortunately, " + name + " is back.", "Malheureusement, voici de nouveau " + namechinese + ".", Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "They call me.. " + name + ".. You can't defeat ME!", "On m'appelle... " + namechinese + "... Tu ne peux pas ME vaincre !", Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Let's see you stop " + name + ".", "Voyons si tu peux arrêter " + namechinese + ".", Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Just remember that " + name + " can not be defeated.", "Souviens-toi que " + namechinese + " est invincible.", Language.French);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + " will be your executioner for the evening.", namechinese + " sera ton bourreau ce soir.", Language.French);
+                    bountyText.AddName(name, namechinese);
                     foreach (var p in bountyPrefix)
                     {
                         name = p.Key + name;
                         namechinese = p.Value + namechinese;
                         SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name, namechinese, Language.French);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "But this ain't the last of " + name + "!", "Mais tu n'en as pas fini avec " + namechinese + " !", Language.French);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + ". Seeking revenge..", namechinese + ". En quête de vengeance...", Language.French);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The one who destroyed " + name + "... You won't get away with it again.", "Toi qui as détruit " + namechinese + "... Tu ne t'en tireras pas cette fois.", Language.French);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Didn't expect to see " + name + " again, did ya?", "Tu ne pensais pas revoir " + namechinese + ", n'est-ce pas ?", Language.French);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Unfortunately, " + name + " is back.", "Malheureusement, voici de nouveau " + namechinese + ".", Language.French);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "They call me.. " + name + ".. You can't defeat ME!", "On m'appelle... " + namechinese + "... Tu ne peux pas ME vaincre !", Language.French);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Let's see you stop " + name + ".", "Voyons si tu peux arrêter " + namechinese + ".", Language.French);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Just remember that " + name + " can not be defeated.", "Souviens-toi que " + namechinese + " est invincible.", Language.French);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + " will be your executioner for the evening.", namechinese + " sera ton bourreau ce soir.", Language.French);
+                        bountyText.AddName(name, namechinese);
                     }
                 }
             }

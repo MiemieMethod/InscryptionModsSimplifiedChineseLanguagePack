@@ -163,94 +163,96 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
             }
 
             // Mod callers use different card-name getters at different stages.
-            Dictionary<GemType, string> stageGemTypesEn = new Dictionary<GemType, string>
+            var text = source == null ? MultilingualTranslationRuntime.PostText : null;
+            if (text != null)
             {
-                { GemType.Orange, "오렌지색" },
-                { GemType.Blue, "파란색" },
-                { GemType.Green, "녹색" },
-            };
-            Dictionary<GemType, string> stageGemTypes = new Dictionary<GemType, string>
-            {
-                { GemType.Orange, "오렌지색" },
-                { GemType.Blue, "파란색" },
-                { GemType.Green, "녹색" },
-            };
+                Dictionary<GemType, string> stageGemTypesEn = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "오렌지색" },
+                    { GemType.Blue, "파란색" },
+                    { GemType.Green, "녹색" },
+                };
+                Dictionary<GemType, string> stageGemTypes = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "오렌지색" },
+                    { GemType.Blue, "파란색" },
+                    { GemType.Green, "녹색" },
+                };
+                text.Localized.Add("TORN FROM ITS ETERNAL RESPITE WITH A RELUCTANT GROAN, THE [c:R]{name}[c:] SHAMBLES BACK TO ITS RIGHTFUL PLACE AMONG YOUR HORDE.", "영원한 안식에서 끌려 나온 [c:R]{name}[c:]이(가) 마지못해 신음하며 네 망자 무리의 제자리로 비틀거리며 돌아온다.");
+                text.Localized.Add("THE BITTER CHILL MIGHT HURT, BUT IT WON'T SLOW DOWN {name}!", "매서운 추위가 아프긴 하겠지만 {name}을(를) 늦추지는 못한다!");
+                text.Localized.Add("YOU EVER SO CAREFULLY PULL THE [c:bR]{name}[c:] AWAY FROM THE ELECTRICITY AND LEAVE.", "너는 아주 조심스럽게 [c:bR]{name}[c:]을(를) 전류에서 꺼낸 뒤 떠난다.");
+                text.English.Add("Oh dear, you've made [c:R]{name}[c:] quite angry.", "저런, 네가 [c:R]{name}[c:]을(를) 몹시 화나게 했구나.");
+                text.Raw.Add("[c:B]{name}[c:] MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", "[c:B]{name}[c:]이(가) 꽁꽁 얼면 잠수하기 어려울 거다!");
+                text.Raw.Add("[c:B]{name}[c:] CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", "[c:B]{name}[c:]이(가) 움직이지 못하면 아무것에도 빙의할 수 없다!");
+                text.Raw.Add("[c:B]{name}[c:] WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", "[c:B]{name}[c:]이(가) 꽁꽁 얼면 무언가를 낚아채기 어렵다!");
+                text.Raw.Add("[c:B]{name}[c:] FINALLY! TO GET RID OF THAT FOUL SMELL!", "[c:B]{name}[c:] 드디어! 그 악취에서 벗어나겠군!");
+                text.Raw.Add("YARRRR, I WILL ENJOY THE KABOOM OF [c:bR]{name}[c:]", "야하하, [c:bR]{name}[c:]의 폭발을 즐겨 주마!");
+                text.English.Add("Oh... it will be rather difficult to haunt [c:lGr]{name}[c:] with their abilities at max capacity.", "오…… 능력이 최대인 [c:lGr]{name}[c:]에게 빙의하기는 꽤 어렵겠군.");
+                text.Localized.Add("OH DEAR! LOOKS LIKE YOU HAVE HOOKED SOMETHING OUT OF {name}!", "이런! {name}에서 무언가 낚아 올린 모양이구나!");
+                text.Localized.Add("The Bonelord has been generous.\n[c:bR]{name}[c:] bone cost has decreased!", "뼈의 왕은 관대했다.\n[c:bR]{name}[c:]의 뼈 비용이 감소했다!");
+                text.Localized.Add("The Bonelord has been generous.\n[c:bR]{name}[c:] base health has increased!", "뼈의 왕은 관대했다.\n[c:bR]{name}[c:]의 기본 체력이 증가했다!");
+                text.Localized.Add("Oh dear, it looks like [c:bR]{name}[c:] bone cost has decreased!", "저런, [c:bR]{name}[c:]의 뼈 비용이 감소한 모양이다!");
+                text.Localized.Add("The Bonelord has been generous.\n[c:bR]{name}[c:] bone cost has decreased greatly!", "뼈의 왕은 관대했다.\n[c:bR]{name}[c:]의 뼈 비용이 크게 감소했다!");
+                text.Localized.Add("The Bonelord has been very generous.\n[c:bR]{name}[c:] base health has increased greatly!", "뼈의 왕은 매우 관대했다.\n[c:bR]{name}[c:]의 기본 체력이 크게 증가했다!");
+                text.Localized.Add("The Bonelord has been very generous.\n[c:bR]{name}[c:] base attack has increased!", "뼈의 왕은 매우 관대했다.\n[c:bR]{name}[c:]의 기본 공격력이 증가했다!");
+                text.Raw.Add("The pact takes its effect on your {name}..", "계약이 네 {name}에게 효력을 발휘한다……");
+                text.Localized.Add("Your{name} sits on the enchanted grounds...\nYou could either leave it there, to enchant it..", "네 {name}이(가) 마법이 깃든 땅 위에 있다……\n그곳에 두고 마법을 부여할 수 있다……");
+                text.Localized.Add("Your {name} has been burdened with Glass Cannon!", "네 {name}에게 유리 대포의 저주가 걸렸다!");
+                text.Localized.Add("Your {name} has been burdened with Tank!", "네 {name}에게 탱크의 저주가 걸렸다!");
+                text.Localized.Add("Your {name} has been blessed!", "네 {name}이(가) 축복받았다!");
+                text.Localized.Add("Your {name} has been burdened!", "네 {name}에게 저주가 걸렸다!");
+                text.Localized.Add("Your {name} is now free.. But more unstable..", "네 {name}의 비용이 없어졌다…… 하지만 더 불안정해졌다……");
+                text.Localized.Add("Your {name} wields no mana.", "네 {name}에게는 마나가 없다.");
+                text.Localized.Add("The {name} has no mana.", "{name}에게는 마나가 없다.");
+                text.Raw.Add("You glance at a {name}. {description}", "너는 {name}을(를) 힐끗 보았다. {description}");
+                text.Raw.Add("A {name} appears from within the portrait. {description}", "초상화에서 {name}이(가) 나타났다. {description}");
+                text.Raw.Add("You gaze at a {name}. {description}", "너는 {name}을(를) 바라보았다. {description}");
+                text.Raw.Add("You glance at an {name}. {description}", "너는 {name}을(를) 힐끗 보았다. {description}");
+                text.Raw.Add("An {name} appears from within the portrait. {description}", "초상화에서 {name}이(가) 나타났다. {description}");
+                text.Raw.Add("You gaze at an {name}. {description}", "너는 {name}을(를) 바라보았다. {description}");
+                foreach (var gemType in stageGemTypes.Keys)
+                {
+                    text.Localized.Add("You'll need two " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems to play your {name}.", "네 {name}을(를) 내려면 " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color> 보석 두 개가 필요하다.");
+                }
+                foreach (var gemType in stageGemTypes.Keys)
+                {
+                    text.Localized.Add("You don't have enough " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems on the board to play that {name}.", "보드에 " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color> 보석이 부족해 {name}을(를) 낼 수 없다.");
+                }
+            }
 
             foreach (var value in cards)
             {
                 if (!value.HasDisplayedNameEnglish) continue;
-                string localizedDescription = Localize(value.Description);
-                Translate(GUID, null, "TORN FROM ITS ETERNAL RESPITE WITH A RELUCTANT GROAN, THE " + ("[c:R]" + value.DisplayedNameLocalized + "[c:]") + " SHAMBLES BACK TO ITS RIGHTFUL PLACE AMONG YOUR HORDE.", "영원한 안식에서 끌려 나온 " + ("[c:R]" + value.DisplayedNameLocalized + "[c:]") + "이(가) 마지못해 신음하며 네 망자 무리의 제자리로 비틀거리며 돌아온다.", Language.Korean);
-                Translate(GUID, null, "THE BITTER CHILL MIGHT HURT, BUT IT WON'T SLOW DOWN " + value.DisplayedNameLocalized + "!", "매서운 추위가 아프긴 하겠지만 " + value.DisplayedNameLocalized + "을(를) 늦추지는 못한다!", Language.Korean);
-                Translate(GUID, null, "YOU EVER SO CAREFULLY PULL THE " + ("[c:bR]" + value.DisplayedNameLocalized + "[c:]") + " AWAY FROM THE ELECTRICITY AND LEAVE.", "너는 아주 조심스럽게 " + ("[c:bR]" + value.DisplayedNameLocalized + "[c:]") + "을(를) 전류에서 꺼낸 뒤 떠난다.", Language.Korean);
-                Translate(GUID, null, "Oh dear, you've made " + ("[c:R]" + value.DisplayedNameEnglish + "[c:]") + " quite angry.", "저런, 네가 " + ("[c:R]" + value.DisplayedNameLocalized + "[c:]") + "을(를) 몹시 화나게 했구나.", Language.Korean);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + "이(가) 꽁꽁 얼면 잠수하기 어려울 거다!", Language.Korean);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + "이(가) 움직이지 못하면 아무것에도 빙의할 수 없다!", Language.Korean);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + "이(가) 꽁꽁 얼면 무언가를 낚아채기 어렵다!", Language.Korean);
-                Translate(GUID, null, ("[c:B]" + value.DisplayedName + "[c:]") + " FINALLY! TO GET RID OF THAT FOUL SMELL!", ("[c:B]" + value.DisplayedNameLocalized + "[c:]") + " 드디어! 그 악취에서 벗어나겠군!", Language.Korean);
-                Translate(GUID, null, "YARRRR, I WILL ENJOY THE KABOOM OF " + ("[c:bR]" + value.DisplayedName + "[c:]"), "야하하, " + ("[c:bR]" + value.DisplayedNameLocalized + "[c:]") + "의 폭발을 즐겨 주마!", Language.Korean);
-                Translate(GUID, null, "Oh... it will be rather difficult to haunt " + ("[c:lGr]" + value.DisplayedNameEnglish + "[c:]") + " with their abilities at max capacity.", "오…… 능력이 최대인 " + ("[c:lGr]" + value.DisplayedNameLocalized + "[c:]") + "에게 빙의하기는 꽤 어렵겠군.", Language.Korean);
-                Translate(GUID, null, "OH DEAR! LOOKS LIKE YOU HAVE HOOKED SOMETHING OUT OF " + value.DisplayedNameLocalized + "!", "이런! " + value.DisplayedNameLocalized + "에서 무언가 낚아 올린 모양이구나!", Language.Korean);
-                Translate(GUID, null, "The Bonelord has been generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] bone cost has decreased!", "뼈의 왕은 관대했다.\n[c:bR]" + value.DisplayedNameLocalized + "[c:]의 뼈 비용이 감소했다!", Language.Korean);
-                Translate(GUID, null, "The Bonelord has been generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] base health has increased!", "뼈의 왕은 관대했다.\n[c:bR]" + value.DisplayedNameLocalized + "[c:]의 기본 체력이 증가했다!", Language.Korean);
-                Translate(GUID, null, "Oh dear, it looks like [c:bR]" + value.DisplayedNameLocalized + "[c:] bone cost has decreased!", "저런, [c:bR]" + value.DisplayedNameLocalized + "[c:]의 뼈 비용이 감소한 모양이다!", Language.Korean);
-                Translate(GUID, null, "The Bonelord has been generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] bone cost has decreased greatly!", "뼈의 왕은 관대했다.\n[c:bR]" + value.DisplayedNameLocalized + "[c:]의 뼈 비용이 크게 감소했다!", Language.Korean);
-                Translate(GUID, null, "The Bonelord has been very generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] base health has increased greatly!", "뼈의 왕은 매우 관대했다.\n[c:bR]" + value.DisplayedNameLocalized + "[c:]의 기본 체력이 크게 증가했다!", Language.Korean);
-                Translate(GUID, null, "The Bonelord has been very generous.\n[c:bR]" + value.DisplayedNameLocalized + "[c:] base attack has increased!", "뼈의 왕은 매우 관대했다.\n[c:bR]" + value.DisplayedNameLocalized + "[c:]의 기본 공격력이 증가했다!", Language.Korean);
-                Translate(GUID, null, "The pact takes its effect on your " + value.DisplayedName + "..", "계약이 네 " + value.DisplayedNameLocalized + "에게 효력을 발휘한다……", Language.Korean);
-                Translate(GUID, null, "Your" + value.DisplayedNameLocalized + " sits on the enchanted grounds...\nYou could either leave it there, to enchant it..", "네 " + value.DisplayedNameLocalized + "이(가) 마법이 깃든 땅 위에 있다……\n그곳에 두고 마법을 부여할 수 있다……", Language.Korean);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been burdened with Glass Cannon!", "네 " + value.DisplayedNameLocalized + "에게 유리 대포의 저주가 걸렸다!", Language.Korean);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been burdened with Tank!", "네 " + value.DisplayedNameLocalized + "에게 탱크의 저주가 걸렸다!", Language.Korean);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been blessed!", "네 " + value.DisplayedNameLocalized + "이(가) 축복받았다!", Language.Korean);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " has been burdened!", "네 " + value.DisplayedNameLocalized + "에게 저주가 걸렸다!", Language.Korean);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " is now free.. But more unstable..", "네 " + value.DisplayedNameLocalized + "의 비용이 없어졌다…… 하지만 더 불안정해졌다……", Language.Korean);
                 Translate(GUID, null, "Your" + value.DisplayedNameLocalized + " has been blessed with {0}!", "네 " + value.DisplayedNameLocalized + "이(가) {0}의 축복을 받았다!", Language.Korean);
                 Translate(GUID, null, "Your" + value.DisplayedNameLocalized + " has been burdened with {0}!", "네 " + value.DisplayedNameLocalized + "에게 {0}의 저주가 걸렸다!", Language.Korean);
                 Translate(GUID, null, "Your " + value.DisplayedName + " is now free of its {0}...", "네 " + value.DisplayedNameLocalized + "이(가) {0}에서 벗어났다……", Language.Korean);
-                Translate(GUID, null, "Your " + value.DisplayedNameLocalized + " wields no mana.", "네 " + value.DisplayedNameLocalized + "에게는 마나가 없다.", Language.Korean);
-                Translate(GUID, null, "The " + value.DisplayedNameLocalized + " has no mana.", value.DisplayedNameLocalized + "에게는 마나가 없다.", Language.Korean);
-                Translate(GUID, null, "You glance at a " + value.DisplayedName + ". " + value.Description, "너는 " + value.DisplayedNameLocalized + "을(를) 힐끗 보았다. " + localizedDescription, Language.Korean);
-                Translate(GUID, null, "A " + value.DisplayedName + " appears from within the portrait. " + value.Description, "초상화에서 " + value.DisplayedNameLocalized + "이(가) 나타났다. " + localizedDescription, Language.Korean);
-                Translate(GUID, null, "You gaze at a " + value.DisplayedName + ". " + value.Description, "너는 " + value.DisplayedNameLocalized + "을(를) 바라보았다. " + localizedDescription, Language.Korean);
-                Translate(GUID, null, "You glance at an " + value.DisplayedName + ". " + value.Description, "너는 " + value.DisplayedNameLocalized + "을(를) 힐끗 보았다. " + localizedDescription, Language.Korean);
-                Translate(GUID, null, "An " + value.DisplayedName + " appears from within the portrait. " + value.Description, "초상화에서 " + value.DisplayedNameLocalized + "이(가) 나타났다. " + localizedDescription, Language.Korean);
-                Translate(GUID, null, "You gaze at an " + value.DisplayedName + ". " + value.Description, "너는 " + value.DisplayedNameLocalized + "을(를) 바라보았다. " + localizedDescription, Language.Korean);
-                foreach (var gemType in stageGemTypes.Keys)
-                {
-                    Translate(GUID, null, "You'll need two " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems to play your " + value.DisplayedNameLocalized + ".", "네 " + value.DisplayedNameLocalized + "을(를) 내려면 " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color> 보석 두 개가 필요하다.", Language.Korean);
-                }
-                foreach (var gemType in stageGemTypes.Keys)
-                {
-                    Translate(GUID, null, "You don't have enough " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypesEn[gemType] + "</color> gems on the board to play that " + value.DisplayedNameLocalized + ".", "보드에 " + HintsHandler.GetColorCodeForGem(gemType) + stageGemTypes[gemType] + "</color> 보석이 부족해 " + value.DisplayedNameLocalized + "을(를) 낼 수 없다.", Language.Korean);
-                }
             }
 
             // NevernamedsSigilarium
             if (source == null) Debug.Log("Post Register Translations for NevernamedsSigilarium");
-            Dictionary<GemType, string> gemTypesEn = new Dictionary<GemType, string>
+            if (text != null)
             {
-                { GemType.Orange, "오렌지색" },
-                { GemType.Blue, "파란색" },
-                { GemType.Green, "녹색" },
-            };
-            Dictionary<GemType, string> gemTypes = new Dictionary<GemType, string>
-            {
-                { GemType.Orange, "오렌지" },
-                { GemType.Blue, "파랑" },
-                { GemType.Green, "초록" },
-            };
-            foreach (var value in cards)
-            {
-                if (!value.HasDisplayedNameEnglish) continue;
+                Dictionary<GemType, string> gemTypesEn = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "오렌지색" },
+                    { GemType.Blue, "파란색" },
+                    { GemType.Green, "녹색" },
+                };
+                Dictionary<GemType, string> gemTypes = new Dictionary<GemType, string>
+                {
+                    { GemType.Orange, "오렌지" },
+                    { GemType.Blue, "파랑" },
+                    { GemType.Green, "초록" },
+                };
                 foreach (var gemType in gemTypes.Keys)
                 {
-                    Translate(GUID, null, "You need two " + HintsHandler.GetColorCodeForGem(gemType) + gemTypesEn[gemType] + " </color> gems to play that " + value.DisplayedNameLocalized, value.DisplayedNameLocalized + "을(를) 내려면 " + HintsHandler.GetColorCodeForGem(gemType) + gemTypes[gemType] + "</color> 보석이 두 개 필요하다.", Language.Korean);
+                    text.Localized.Add("You need two " + HintsHandler.GetColorCodeForGem(gemType) + gemTypesEn[gemType] + " </color> gems to play that {name}", "{name}을(를) 내려면 " + HintsHandler.GetColorCodeForGem(gemType) + gemTypes[gemType] + "</color> 보석이 두 개 필요하다.");
                 }
-                Translate(GUID, null, "Your [c:bR]" + value.DisplayedName + "[c:] seems empowered by your sacrifice.", "희생으로 네 [c:bR]" + value.DisplayedNameLocalized + "[c:]이(가) 강화된 것 같다.", Language.Korean);
-                Translate(GUID, null, "Your " + value.DisplayedName + " was empowered!", "네 " + value.DisplayedNameLocalized + "이(가) 강화되었다!", Language.Korean);
-                Translate(GUID, null, "Your [c:bR]" + value.DisplayedName + "[c:] seems bolstered by your sacrifice.", "희생으로 네 [c:bR]" + value.DisplayedNameLocalized + "[c:]이(가) 강화된 것 같다.", Language.Korean);
-                Translate(GUID, null, "Your " + value.DisplayedName + " was bolstered!", "네 " + value.DisplayedNameLocalized + "이(가) 강화되었다!", Language.Korean);
-                Translate(GUID, null, "You don't have enough gems to play that " + value.DisplayedNameLocalized + "!", value.DisplayedNameLocalized + "을(를) 내기에는 보석이 부족하다!", Language.Korean);
+                text.Raw.Add("Your [c:bR]{name}[c:] seems empowered by your sacrifice.", "희생으로 네 [c:bR]{name}[c:]이(가) 강화된 것 같다.");
+                text.Raw.Add("Your {name} was empowered!", "네 {name}이(가) 강화되었다!");
+                text.Raw.Add("Your [c:bR]{name}[c:] seems bolstered by your sacrifice.", "희생으로 네 [c:bR]{name}[c:]이(가) 강화된 것 같다.");
+                text.Raw.Add("Your {name} was bolstered!", "네 {name}이(가) 강화되었다!");
+                text.Localized.Add("You don't have enough gems to play that {name}!", "{name}을(를) 내기에는 보석이 부족하다!");
             }
 
             // P03InKCM
@@ -363,18 +365,17 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
 
             // LifeCostAPI
             if (source == null) Debug.Log("Post Register Translations for LifeCostAPI");
-            foreach (var value in cards)
+            if (text != null)
             {
-                if (!value.HasDisplayedNameEnglish) continue;
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your [c:bG]Scales[c:] are too tipped to play [c:bG]" + value.DisplayedNameLocalized + "[c:].", "네 [c:bG]저울[c:]이 너무 기울어 [c:bG]" + value.DisplayedNameLocalized + "[c:]을(를) 낼 수 없다.", Language.Korean);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:bG]" + value.DisplayedNameLocalized + "[c:] requires you to pay in life, in which you can not fullfill without killing yourself.", "[c:bG]" + value.DisplayedNameLocalized + "[c:]은(는) 생명을 지불해야 하며, 그러면 스스로 죽게 된다.", Language.Korean);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You would kill yourself if you played [c:bG]" + value.DisplayedNameLocalized + "[c:]. Your [c:bG]Scales[c:] are too tipped", "[c:bG]" + value.DisplayedNameLocalized + "[c:]을(를) 내면 죽게 된다. 네 [c:bG]저울[c:]이 너무 기울었다.", Language.Korean);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your [c:bG]Scales[c:] are too tipped and you lack the [c:gray]Foils[c:] to play " + value.DisplayedNameLocalized + ".", "[c:bG]저울[c:]이 너무 기울었고 [c:gray]포일[c:]도 부족해 " + value.DisplayedNameLocalized + "을(를) 낼 수 없다.", Language.Korean);
-                Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You lack the foils to play that [c:gray]" + value.DisplayedNameLocalized + "[c:].", "[c:gray]" + value.DisplayedNameLocalized + "[c:]을(를) 낼 포일이 부족하다.", Language.Korean);
+                text.Localized.Add("Your [c:bG]Scales[c:] are too tipped to play [c:bG]{name}[c:].", "네 [c:bG]저울[c:]이 너무 기울어 [c:bG]{name}[c:]을(를) 낼 수 없다.");
+                text.Localized.Add("[c:bG]{name}[c:] requires you to pay in life, in which you can not fullfill without killing yourself.", "[c:bG]{name}[c:]은(는) 생명을 지불해야 하며, 그러면 스스로 죽게 된다.");
+                text.Localized.Add("You would kill yourself if you played [c:bG]{name}[c:]. Your [c:bG]Scales[c:] are too tipped", "[c:bG]{name}[c:]을(를) 내면 죽게 된다. 네 [c:bG]저울[c:]이 너무 기울었다.");
+                text.Localized.Add("Your [c:bG]Scales[c:] are too tipped and you lack the [c:gray]Foils[c:] to play {name}.", "[c:bG]저울[c:]이 너무 기울었고 [c:gray]포일[c:]도 부족해 {name}을(를) 낼 수 없다.");
+                text.Localized.Add("You lack the foils to play that [c:gray]{name}[c:].", "[c:gray]{name}[c:]을(를) 낼 포일이 부족하다.");
                 for (int count = 0; count <= 20; count++)
                 {
-                    Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:gray]" + value.DisplayedNameLocalized + "[c:] requires you pay it's cost in [c:gray]foils[c:], that which you have [c:gray]" + count.ToString() + "[c:].", "[c:gray]" + value.DisplayedNameLocalized + "[c:]의 비용은 [c:gray]포일[c:]로 지불하며, 보유량은 [c:gray]" + count.ToString() + "[c:]이다.", Language.Korean);
-                    Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "That [c:gray]" + value.DisplayedNameLocalized + "[c:] has the cost of [c:gray]" + count.ToString() + "[c:] foils, which you do not have.", "[c:gray]" + value.DisplayedNameLocalized + "[c:]의 비용은 포일 [c:gray]" + count.ToString() + "[c:]이지만 부족하다.", Language.Korean);
+                    text.Localized.Add("[c:gray]{name}[c:] requires you pay it's cost in [c:gray]foils[c:], that which you have [c:gray]" + count.ToString() + "[c:].", "[c:gray]{name}[c:]의 비용은 [c:gray]포일[c:]로 지불하며, 보유량은 [c:gray]" + count.ToString() + "[c:]이다.");
+                    text.Localized.Add("That [c:gray]{name}[c:] has the cost of [c:gray]" + count.ToString() + "[c:] foils, which you do not have.", "[c:gray]{name}[c:]의 비용은 포일 [c:gray]" + count.ToString() + "[c:]이지만 부족하다.");
                 }
             }
 
@@ -1257,12 +1258,9 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Was the ol' slot machine not enough for you?", "옛날 슬롯머신으로는 부족했니?", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "I guess we shall bring in some more heavy hitters so to say...", "더 강력한 녀석들을 데려와야겠구나…", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Lets get those powerhouses out of the way first!", "일단 저 강자들부터 치워 버리자꾸나!", Language.Korean);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:R]" + kvp.Key + "[c:]";
-                string value = "[c:R]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Oh dear, you've made " + key + " quite angry.", "저런, 네가 " + value + "을(를) 몹시 화나게 했구나.", Language.Korean);
-            }
+            var undeadCards = MultilingualTranslationRuntime.CreateStaticText();
+            foreach (var card in Cards) undeadCards.AddName(card.Key, card.Value);
+            undeadCards.Add("Oh dear, you've made [c:R]{name}[c:] quite angry.", "저런, 네가 [c:R]{name}[c:]을(를) 몹시 화나게 했구나.");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "NO? A TERRIBLE FATE WILL AWAIT YOU", "싫다고? 끔찍한 운명이 널 기다릴 것이다.", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "I FEEL WATCHED SOMEHOW", "어쩐지 누가 지켜보는 기분이군.", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "AN ANCIENT ENERGY DEMANDS YOUR SACRIFICE", "고대의 에너지가 네게 희생을 요구한다.", Language.Korean);
@@ -1414,25 +1412,15 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "YOUR WEAK SPIRITS SHALL NOT HAUNT ME NO MORE.", "네 약한 영체들은 이제 더는 내게 깃들 수 없다.", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "DEATH TOUCH WON'T HELP YOU HERE DEAR.\nI MADE THESE GIANTS SPECIAL, IMMUNE TO QUITE A FEW DIFFERENT TRICKS!", "얘야, 여기서는 죽음의 손길도 소용없어.\n이 거인들은 특별히 만들어서 여러 속임수에 면역이란다!", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THE BONELORD CANNOT BE POSSESSED!", "뼈의 왕에게 깃들 수는 없다!", Language.Korean);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:B]" + kvp.Key + "[c:]";
-                string value = "[c:B]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", value + "이(가) 꽁꽁 얼면 잠수하기 어려울 거다!", Language.Korean);
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", value + "이(가) 움직이지 못하면 아무것에도 빙의할 수 없다!", Language.Korean);
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", value + "이(가) 꽁꽁 얼면 무언가를 낚아채기 어렵다!", Language.Korean);
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, key + " FINALLY! TO GET RID OF THAT FOUL SMELL!", value + " 드디어! 그 악취에서 벗어나겠군!", Language.Korean);
-            }
+            undeadCards.Add("[c:B]{name}[c:] MIGHT HAVE SOME DIFFICULTY SUBMERGING IF IT'S FROZEN SOLID!", "[c:B]{name}[c:]이(가) 꽁꽁 얼면 잠수하기 어려울 거다!");
+            undeadCards.Add("[c:B]{name}[c:] CAN'T POSSESS ANYTHING IF IT CAN'T MOVE!", "[c:B]{name}[c:]이(가) 움직이지 못하면 아무것에도 빙의할 수 없다!");
+            undeadCards.Add("[c:B]{name}[c:] WILL HAVE A HARD TIME HOOKING ANYTHING IF IT'S FROZEN SOLID!", "[c:B]{name}[c:]이(가) 꽁꽁 얼면 무언가를 낚아채기 어렵다!");
+            undeadCards.Add("[c:B]{name}[c:] FINALLY! TO GET RID OF THAT FOUL SMELL!", "[c:B]{name}[c:] 드디어! 그 악취에서 벗어나겠군!");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "LETS [c:R]HEAT[c:] UP SOME CARDS!", "카드를 좀 [c:R]데워[c:] 보자!", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Y-Your strikes are only making me [c:B]c-colder[c:]!", "네, 네 공격은 나를 [c:B]더, 더 춥게[c:] 만들 뿐이야!", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "IT'S TIME FOR YOUR CARDS TO FREEZE! [c:B]CHILLED[c:] TO THE BONE!", "네 카드들이 얼어붙을 시간이야! [c:B]뼛속까지 차갑게[c:]!", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "ALL THIS [c:bB]ICE[c:] IS TAKING UP TOO MUCH SPACE!", "이 [c:bB]얼음[c:]들이 자리를 너무 차지하잖아!", Language.Korean);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:bR]" + kvp.Key + "[c:]";
-                string value = "[c:bR]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "YARRRR, I WILL ENJOY THE KABOOM OF " + key, "야하하, " + value + "의 폭발을 즐겨 주마!", Language.Korean);
-            }
+            undeadCards.Add("YARRRR, I WILL ENJOY THE KABOOM OF [c:bR]{name}[c:]", "야하하, [c:bR]{name}[c:]의 폭발을 즐겨 주마!");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "BOIL ME ORANGES, THERES A-WAVES COMIN!", "오렌지가 삶아질 노릇이군, 파도가 온다!", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THESE WAVES WILL PUSH YE CARD OFF THE BOARD, BACK TO YER HAND!", "이 파도가 네 카드를 보드에서 밀어내 패로 돌려보낼 거다!", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THIS PIRATE CANNOT BE TAKEN BACK UP BY THE WAVES! BUT EVEN THE ZESTIEST OF PIRATES WILL BE SHAKEN UP!", "이 해적은 파도에 쓸려가지 않아! 하지만 아무리 기운찬 해적이라도 흔들리기는 하지!", Language.Korean);
@@ -1442,12 +1430,7 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "PLEASE, WON'T YOU SPARE SOME BONES FOR A POOR GHOUL LIKE ME?", "제발, 나 같은 불쌍한 구울에게 뼈를 좀 나눠 주지 않겠어?", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "OH, HOW SAD. YOUR HAMMER COULD NOT BREAK THE ICE, AND SHATTERED", "아, 안됐구나. 네 망치는 얼음을 깨지 못하고 산산조각 났어.", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "THE FRAIL THING WILL SHATTER AFTER EXCESSIVE USE. THREE STRIKES, AND IT'S OUT, FOR THIS BATTLE AT LEAST.", "이 연약한 물건은 너무 많이 쓰면 부서진다. 세 번 치면 끝이지. 적어도 그 전투에서는 말이야.", Language.Korean);
-            foreach (var kvp in Cards)
-            {
-                string key = "[c:lGr]" + kvp.Key + "[c:]";
-                string value = "[c:lGr]" + kvp.Value + "[c:]";
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Oh... it will be rather difficult to haunt " + key + " with their abilities at max capacity.", "오…… 능력이 최대인 " + value + "에게 빙의하기는 꽤 어렵겠군.", Language.Korean);
-            }
+            undeadCards.Add("Oh... it will be rather difficult to haunt [c:lGr]{name}[c:] with their abilities at max capacity.", "오…… 능력이 최대인 [c:lGr]{name}[c:]에게 빙의하기는 꽤 어렵겠군.");
             foreach (var value in Cards.Values)
             {
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "OH DEAR! LOOKS LIKE YOU HAVE HOOKED SOMETHING OUT OF " + value + "!", "이런! " + value + "에서 무언가 낚아 올린 모양이구나!", Language.Korean);
@@ -2397,10 +2380,9 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your olden sigils shant be of any use in this battle.", "네 예전 도장은 이 전투에서 아무 쓸모가 없을 것이다.", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "As the smoke of combat clears, the mysterious runes reveal themselves to you.", "전투의 연기가 걷히자 수수께끼의 룬들이 모습을 드러낸다.", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Ah, but this one does not interest the runes.", "아, 하지만 이건 룬의 관심을 끌지 못하는군.", Language.Korean);
-            foreach (var kvp in Cards)
-            {
-                SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The pact takes its effect on your " + kvp.Key + "..", "계약이 네 " + kvp.Value + "에게 효력을 발휘한다……", Language.Korean);
-            }
+            var spellCards = MultilingualTranslationRuntime.CreateStaticText();
+            foreach (var card in Cards) spellCards.AddName(card.Key, card.Value);
+            spellCards.Add("The pact takes its effect on your {name}..", "계약이 네 {name}에게 효력을 발휘한다……");
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The sigil, replaced, for better or for worse.", "도장은 바뀌었다. 더 나아졌을지, 나빠졌을지.", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:g3]Hmm..?[c:] [c:g1]Another[c:] [c:g3]student[c:] [c:g1]here?[c:]", "[c:g3]흠…?[c:] [c:g1]또[c:] [c:g3]학생이[c:] [c:g1]왔나?[c:]", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:g3]Have[c:] [c:g1]you[c:] [c:g3]come[c:] [c:g1]to[c:] [c:g3]assist[c:] [c:g1]my[c:] [c:g3]studies?[c:]", "[c:g3]너는[c:] [c:g1]내[c:] [c:g3]연구를[c:] [c:g1]도와주러[c:] [c:g3]이곳에[c:] [c:g1]찾아온[c:] [c:g3]것이냐?[c:]", Language.Korean);
@@ -2626,6 +2608,7 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The choice is yours.", "선택은 네 몫이다.", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "[c:g1]Ethereal Sigils[c:] hover around the grounds.", "[c:g1]공허 도장[c:]이 땅 주위를 맴돈다.", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You may use them to predict a possible outcome..", "그것들로 가능한 결과를 예측할 수 있다…", Language.Korean);
+            var enchantments = MultilingualTranslationRuntime.CreateStaticText();
             foreach (var value in Cards.Values)
             {
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " has been burdened with Glass Cannon!", "네 " + value + "에게 유리 대포의 저주가 걸렸다!", Language.Korean);
@@ -2633,11 +2616,12 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " has been blessed!", "네 " + value + "이(가) 축복받았다!", Language.Korean);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " has been burdened!", "네 " + value + "에게 저주가 걸렸다!", Language.Korean);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + value + " is now free.. But more unstable..", "네 " + value + "의 비용이 없어졌다…… 하지만 더 불안정해졌다……", Language.Korean);
-                foreach (var kvp in Abilities)
-                {
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your" + value + " has been blessed with " + kvp.Key + "!", "네 " + value + "이(가) " + kvp.Value + "의 축복을 받았다!", Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your" + value + " has been burdened with " + kvp.Key + "!", "네 " + value + "에게 " + kvp.Value + "의 저주가 걸렸다!", Language.Korean);
-                }
+                enchantments.AddName(value, value);
+            }
+            foreach (var kvp in Abilities)
+            {
+                enchantments.Add("Your{name} has been blessed with " + kvp.Key + "!", "네 {name}이(가) " + kvp.Value + "의 축복을 받았다!");
+                enchantments.Add("Your{name} has been burdened with " + kvp.Key + "!", "네 {name}에게 " + kvp.Value + "의 저주가 걸렸다!");
             }
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The [c:g1]Sacrifical Grounds[c:] stand before you.\nLegends tell of cards growing exponentially in power here, under the right circumstances..", "[c:g1]희생의 땅[c:]이 앞에 있다.\n알맞은 조건에서는 이곳에서 카드의 힘이 기하급수적으로 커진다고 한다…", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, ".. However, it appears that you don't have anything to offer to the enchanted grounds..", "…하지만 이 마력이 깃든 땅에 바칠 것이 없는 모양이다…", Language.Korean);
@@ -2673,12 +2657,9 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Now your spell will last forever..", "이제 네 주문은 영원히 남을 거야……", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "So, you truly wish to release that tyrant..", "그러니 정말로 그 폭군을 풀어 줄 생각이로군……", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "I hope you understand the type of power you are dealing with..", "네가 어떤 힘에 손을 대고 있는지 이해하고 있기를 바란다……", Language.Korean);
-            foreach (var kvp in Cards)
+            foreach (var kvp2 in Abilities)
             {
-                foreach (var kvp2 in Abilities)
-                {
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Your " + kvp.Key + " is now free of its " + kvp2.Key + "...", "네 " + kvp.Value + "이(가) " + kvp2.Value + "에서 벗어났다……", Language.Korean);
-                }
+                spellCards.Add("Your {name} is now free of its " + kvp2.Key + "...", "네 {name}이(가) " + kvp2.Value + "에서 벗어났다……");
             }
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Hmm.. The essence of that sigil does not resonate with your card..", "흠…… 그 도장의 정수는 네 카드와 공명하지 않는군……", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "..It appears nothing was gained", "……아무것도 얻지 못한 모양이군.", Language.Korean);
@@ -2773,22 +2754,19 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The released Master Magnus approaches.", "풀려난 마스터 마그누스가 다가온다.", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Careful. That horrible master is here.", "조심해라. 그 끔찍한 스승이 왔다.", Language.Korean);
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Master Magnus has arrived. Be cautious.", "마스터 마그누스가 도착했다. 경계해라.", Language.Korean);
-            foreach (var kvp in Cards)
+            foreach (var card in Cards)
             {
-                var key = kvp.Key;
-                var value = kvp.Value;
-                foreach (var kv in CardsDescription[key])
+                foreach (var description in CardsDescription[card.Key])
                 {
-                    var descKey = kv.Key;
-                    var descValue = kv.Value;
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You glance at a " + key + ". " + descKey, "너는 " + value + "을(를) 힐끗 보았다. " + descValue, Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "A " + key + " appears from within the portrait. " + descKey, "초상화에서 " + value + "이(가) 나타났다. " + descValue, Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You gaze at a " + key + ". " + descKey, "너는 " + value + "을(를) 바라보았다. " + descValue, Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You glance at an " + key + ". " + descKey, "너는 " + value + "을(를) 힐끗 보았다. " + descValue, Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "An " + key + " appears from within the portrait. " + descKey, "초상화에서 " + value + "이(가) 나타났다. " + descValue, Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "You gaze at an " + key + ". " + descKey, "너는 " + value + "을(를) 바라보았다. " + descValue, Language.Korean);
+                    spellCards.AddDescription(card.Key, card.Value, description.Key, description.Value);
                 }
             }
+            spellCards.Add("You glance at a {name}. {description}", "너는 {name}을(를) 힐끗 보았다. {description}");
+            spellCards.Add("A {name} appears from within the portrait. {description}", "초상화에서 {name}이(가) 나타났다. {description}");
+            spellCards.Add("You gaze at a {name}. {description}", "너는 {name}을(를) 바라보았다. {description}");
+            spellCards.Add("You glance at an {name}. {description}", "너는 {name}을(를) 힐끗 보았다. {description}");
+            spellCards.Add("An {name} appears from within the portrait. {description}", "초상화에서 {name}이(가) 나타났다. {description}");
+            spellCards.Add("You gaze at an {name}. {description}", "너는 {name}을(를) 바라보았다. {description}");
 
             // ShowThenClear
             SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Choose wisely.", "현명하게 골라라.", Language.Korean);
@@ -8805,6 +8783,7 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
             P03InKayceesModMod.RegisterCardPart("Practice", "연습 상대");
             P03InKayceesModMod.RegisterCardPart("Stim", "자극");
 
+            var scoredCards = MultilingualTranslationRuntime.CreateStaticText();
             foreach (var value in P03InKayceesModMod.Cards)
             {
                 string name;
@@ -8823,12 +8802,13 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Beta " + value.Key, value.Value + " 베타 버전", Language.Korean);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Lesser " + value.Key, "어린 " + value.Value, Language.Korean);
                 SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Elder " + value.Key, "장로 " + value.Value, Language.Korean);
-                for (int score = 0; score <= 100; score++)
-                {
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, value.Key + " " + score.ToString() + ".0", value.Value + " " + score.ToString() + ".0", Language.Korean);
-                }
+                scoredCards.AddName(value.Key, value.Value);
                 //string[] array = value.Key.Split(new char[] { ' ', '-' });
                 //Debug.Log(((array.Length > 1) ? (array[0].ToLowerInvariant().Contains("gem") ? array[1] : array[0]) : (value.Key.Contains("bot") ? value.Key.Replace("bot", "") : value.Key)) + ", " + value.Key + ", " + value.Value);
+            }
+            for (int score = 0; score <= 100; score++)
+            {
+                scoredCards.Add("{name} " + score.ToString() + ".0", "{name} " + score.ToString() + ".0");
             }
 
             // DialogueEvent
@@ -9248,6 +9228,16 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
                 {"Sir ", "경 "},
                 {"Madame ", "부인 "}
             };
+            var bountyText = MultilingualTranslationRuntime.CreateStaticText();
+            bountyText.Add("But this ain't the last of {name}!", "하지만 {name}은(는) 이대로 끝나지 않는다!");
+            bountyText.Add("{name}. Seeking revenge..", "{name}. 복수하러 왔다……");
+            bountyText.Add("The one who destroyed {name}... You won't get away with it again.", "{name}을(를) 쓰러뜨린 자…… 이번에는 빠져나가지 못할 거다.");
+            bountyText.Add("Didn't expect to see {name} again, did ya?", "{name}을(를) 다시 보게 될 줄은 몰랐지?");
+            bountyText.Add("Unfortunately, {name} is back.", "유감스럽게도 {name}이(가) 돌아왔다.");
+            bountyText.Add("They call me.. {name}.. You can't defeat ME!", "사람들은 날…… {name}(이)라 부르지…… 나를 이길 수는 없다!");
+            bountyText.Add("Let's see you stop {name}.", "{name}을(를) 어떻게 막는지 보자.");
+            bountyText.Add("Just remember that {name} can not be defeated.", "기억해라. {name}은(는) 쓰러지지 않는다.");
+            bountyText.Add("{name} will be your executioner for the evening.", "오늘 밤 네 처형인은 {name}이다.");
             foreach (var n in bountyName)
             {
                 foreach (var s in bountySuffix)
@@ -9255,29 +9245,13 @@ namespace SimplifiedChineseLanguagePack.Languages.Korean
                     var name = n.Key + s.Key;
                     var namechinese = n.Value + s.Value;
                     SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name, namechinese, Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "But this ain't the last of " + name + "!", "하지만 " + namechinese + "은(는) 이대로 끝나지 않는다!", Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + ". Seeking revenge..", namechinese + ". 복수하러 왔다……", Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The one who destroyed " + name + "... You won't get away with it again.", namechinese + "을(를) 쓰러뜨린 자…… 이번에는 빠져나가지 못할 거다.", Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Didn't expect to see " + name + " again, did ya?", namechinese + "을(를) 다시 보게 될 줄은 몰랐지?", Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Unfortunately, " + name + " is back.", "유감스럽게도 " + namechinese + "이(가) 돌아왔다.", Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "They call me.. " + name + ".. You can't defeat ME!", "사람들은 날…… " + namechinese + "(이)라 부르지…… 나를 이길 수는 없다!", Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Let's see you stop " + name + ".", namechinese + "을(를) 어떻게 막는지 보자.", Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Just remember that " + name + " can not be defeated.", "기억해라. " + namechinese + "은(는) 쓰러지지 않는다.", Language.Korean);
-                    SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + " will be your executioner for the evening.", "오늘 밤 네 처형인은 " + namechinese + "이다.", Language.Korean);
+                    bountyText.AddName(name, namechinese);
                     foreach (var p in bountyPrefix)
                     {
                         name = p.Key + name;
                         namechinese = p.Value + namechinese;
                         SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name, namechinese, Language.Korean);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "But this ain't the last of " + name + "!", "하지만 " + namechinese + "은(는) 이대로 끝나지 않는다!", Language.Korean);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + ". Seeking revenge..", namechinese + ". 복수하러 왔다……", Language.Korean);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "The one who destroyed " + name + "... You won't get away with it again.", namechinese + "을(를) 쓰러뜨린 자…… 이번에는 빠져나가지 못할 거다.", Language.Korean);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Didn't expect to see " + name + " again, did ya?", namechinese + "을(를) 다시 보게 될 줄은 몰랐지?", Language.Korean);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Unfortunately, " + name + " is back.", "유감스럽게도 " + namechinese + "이(가) 돌아왔다.", Language.Korean);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "They call me.. " + name + ".. You can't defeat ME!", "사람들은 날…… " + namechinese + "(이)라 부르지…… 나를 이길 수는 없다!", Language.Korean);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Let's see you stop " + name + ".", namechinese + "을(를) 어떻게 막는지 보자.", Language.Korean);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, "Just remember that " + name + " can not be defeated.", "기억해라. " + namechinese + "은(는) 쓰러지지 않는다.", Language.Korean);
-                        SimplifiedChineseLanguagePackPlugin.Translate(SimplifiedChineseLanguagePackPlugin.GUID, null, name + " will be your executioner for the evening.", "오늘 밤 네 처형인은 " + namechinese + "이다.", Language.Korean);
+                        bountyText.AddName(name, namechinese);
                     }
                 }
             }

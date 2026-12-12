@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using DiskCardGame;
 using GBC;
 using HarmonyLib;
@@ -8,7 +7,9 @@ namespace SimplifiedChineseLanguagePack
     [HarmonyPatch]
     internal static class AscensionMenuLocalization
     {
-        private static readonly ConditionalWeakTable<PixelText, RunLabel> RunLabels = new();
+        private static readonly UnityObjectCache<PixelText, RunLabel> RunLabels = new();
+
+        internal static void ReleaseUnusedLabels() => RunLabels.RemoveDestroyed();
 
         private sealed class RunLabel
         {
@@ -42,7 +43,7 @@ namespace SimplifiedChineseLanguagePack
             // PixelText.Text behaviour, even if their text happens to match.
             if (IsRunLabel(text) && __instance.GetComponentInParent<AscensionStartScreen>() != null)
             {
-                RunLabels.Add(__instance, new RunLabel { Source = text, Key = text.Substring(2, text.Length - 4) });
+                RunLabels.GetValue(__instance, _ => new RunLabel { Source = text, Key = text.Substring(2, text.Length - 4) });
             }
         }
 
