@@ -111,6 +111,7 @@ namespace SimplifiedChineseLanguagePack
 
         private static readonly TranslationDictionary<string, Registration> RegistrationsByEnglish = new(StringComparer.Ordinal);
         private static readonly TranslationDictionary<string, Registration> RegistrationsById = new(StringComparer.Ordinal);
+        private static readonly Dictionary<string, (string English, string Id)> CardNameIds = new(StringComparer.Ordinal);
         private static readonly List<Registration> Registrations = new();
         private static readonly TranslationSet<Registration> RemovalEntries = new();
         private static readonly TranslationSet<Localization.Translation> RemovalRows = new();
@@ -127,6 +128,7 @@ namespace SimplifiedChineseLanguagePack
         private static int indexedTranslationCount;
         private static int indexedTranslationVersion;
         private static readonly FieldInfo TranslationListVersion = AccessTools.Field(typeof(List<Localization.Translation>), "_version");
+        private static readonly FieldInfo CardNameId = AccessTools.Field(typeof(CardInfo), "displayedNameLocId");
         private static readonly MethodInfo NativeTranslate = AccessTools.Method(typeof(Localization), "TranslateToLanguage", new[] { typeof(Language), typeof(string), typeof(string) });
         private static bool initialized;
         private static bool loadingLanguages;
@@ -299,6 +301,7 @@ namespace SimplifiedChineseLanguagePack
         {
             if (activeLanguage == language) return;
             RemoveRegistrations(Registrations);
+            CardNameIds.Clear();
             ClearStaticText();
             if (Languages.TryGetValue(activeLanguage, out var previous))
             {
@@ -446,7 +449,12 @@ namespace SimplifiedChineseLanguagePack
 
         private static CardSignature GetCardSignature(CardInfo card, string localizedName = null)
         {
-            return (card.name, card.displayedName, card.DisplayedNameEnglish, localizedName ?? card.DisplayedNameLocalized,
+            string name = card.name;
+            string englishName = card.DisplayedNameEnglish;
+            // SyncCardList clones the original cards without our localization
+            // IDs. Rebind before comparison so an unchanged pool stays cached.
+            if (localizedName == null) BindCardName(card, name, englishName);
+            return (name, card.displayedName, englishName, localizedName ?? card.DisplayedNameLocalized,
                 card.Attack, card.Health, string.Join(",", card.Abilities ?? new List<Ability>()), card.description);
         }
 
@@ -611,6 +619,31 @@ namespace SimplifiedChineseLanguagePack
                 if (removed.Contains(pair.Value)) TranslationStorage.Add(RemovalKeys, pair.Key);
             foreach (string key in RemovalKeys) index.Remove(key);
             RemovalKeys.Clear();
+        }
+
+        // A card can share its name with a sigil, an interface label or another
+        // card after FormatString removes spaces (e.g. Dyna Mite / Dynamite).
+        // Give only that card a native localization ID. Keep the global key intact.
+        internal static void RegisterCardName(string internalName, string englishName, string translatedName, Language language)
+        {
+            if (language != Localization.CurrentLanguage || language == Language.English) return;
+            string id = SimplifiedChineseLanguagePackPlugin.GUID + ".card." + internalName;
+            Register(SimplifiedChineseLanguagePackPlugin.GUID, id, null, translatedName, language);
+            CardNameIds[internalName] = (englishName, id);
+        }
+
+        internal static void BindCardName(CardInfo card, string internalName, string englishName)
+        {
+            if (string.IsNullOrEmpty(internalName) || !CardNameIds.TryGetValue(internalName, out var entry) || CardNameId == null) return;
+            string id = (string)CardNameId.GetValue(card);
+            if (englishName == entry.English)
+            {
+                if (string.IsNullOrEmpty(id)) CardNameId.SetValue(card, entry.Id);
+            }
+            else if (id == entry.Id)
+            {
+                CardNameId.SetValue(card, null);
+            }
         }
 
         internal static void Register(string pluginGUID, string id, string englishString, string translatedString, Language language)
